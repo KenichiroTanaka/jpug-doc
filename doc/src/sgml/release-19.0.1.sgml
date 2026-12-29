@@ -1,0 +1,753 @@
+<!-- 警告：このファイルは直接編集しないでください！
+1. release-19.sgmlを編集したら、split-releasenote.shを起動します。
+2. すると各リリースごとにrelease-19.M.K.sgml（Mはマイナーバージョン、Kは0が骨組み、1以降が分割したファイル）が生成されます。
+3. release-19.sgmlとともに、生成されたファイルのうち変更されたものをcommit/pushしてpull requestを作成してください。
+4. レビューは生成されたファイルに対して行います。
+5. 指摘された点があればrelease-19.sgmlに反映し、1に戻ります。
+6. release-19.sgmlの変更がなければ、pull requestをマージして終了です。お疲れ様でした！
+-->
+<!-- split-release-19-1-start -->
+  <sect2 id="release-19-highlights">
+<!--
+   <title>Overview</title>
+-->
+   <title>概要</title>
+
+   <para>
+<!--
+    <productname>PostgreSQL</productname> 19 contains many new features
+    and enhancements, including:
+-->
+<productname>PostgreSQL</productname> 19には、以下をはじめとする多数の新機能と拡張が含まれています。
+   </para>
+
+   <itemizedlist>
+    <listitem>
+     <para>
+<!--
+      New <xref linkend="sql-repack"/> command that reclaims disk space and
+      reorganizes table contents, which can improve query performance.
+      <command>REPACK (CONCURRENTLY)</command> allows repacking without
+      blocking reads and writes to the table.
+-->
+《未レビュー》新しい<xref linkend="sql-repack"/>コマンドは、ディスク空間を再利用し、テーブルの内容を再編成します。
+これにより、問い合わせのパフォーマンスが向上する可能性があります。
+<command>REPACK (CONCURRENTLY)</command>を使用すると、テーブルへの読み取りおよび書き込みをブロックせずに再編成できます。
+     </para>
+    </listitem>
+
+    <listitem>
+     <para>
+<!--
+      <xref linkend="pgplanadvice"/> extension for controlling query planner
+      decisions and <xref linkend="pgstashadvice"/> extension that applies plan
+      advice automatically based on the query.
+-->
+《未レビュー》問い合わせプランナの決定を制御する<xref linkend="pgplanadvice"/>拡張機能と、問い合わせアドバイスを自動的に適用する<xref linkend="pgstashadvice"/>拡張機能が追加されました。
+     </para>
+    </listitem>
+
+    <listitem>
+     <para>
+<!--
+      Better performance in many areas, including automatic scaling of the
+      number of I/O worker processes, quicker foreign-key checks, and further
+      planning and execution optimizations.
+-->
+《未レビュー》多くの領域でパフォーマンスが改善されました。
+たとえば、入出力ワーカープロセス数の自動スケーリング、外部キーチェックの高速化、計画および実行のさらなる最適化などです。
+     </para>
+    </listitem>
+
+    <listitem>
+     <para>
+<!--
+      Logical replication can now be enabled without a server restart when
+      <xref linkend="guc-wal-level"/> is set to <literal>replica</literal>.
+-->
+《未レビュー》<xref linkend="guc-wal-level"/>が<literal>replica</literal>に設定されている場合、論理レプリケーションをリスタートなしでサーバを有効にできるようになりました。
+     </para>
+    </listitem>
+
+    <listitem>
+     <para>
+<!--
+      Logical replication of
+      <link linkend="logical-replication-sequences">sequence values</link>.
+-->
+《未レビュー》<link linkend="logical-replication-sequences">シーケンス値</link>の論理レプリケーションが可能になりました。
+     </para>
+    </listitem>
+
+    <listitem>
+     <para>
+<!--
+      Support for <quote>read-your-writes</quote> consistency on standbys via
+      the new <xref linkend="sql-wait"/> command.
+-->
+《未レビュー》<quote>read-your-writes</quote>一貫性のサポートは、新しい<xref linkend="sql-wait"/>コマンドを経由してスタンバイ状態で利用可能になりました。
+     </para>
+    </listitem>
+
+    <listitem>
+     <para>
+<!--
+      <link linkend="guc-autovacuum-max-parallel-workers">Parallel autovacuum of table indexes</link>
+      and
+      <link linkend="autovacuum-priority">autovacuum prioritization</link>
+      through a new scoring system.
+-->
+《未レビュー》<link linkend="guc-autovacuum-max-parallel-workers">テーブルインデックスのパラレル自動バキューム</link>と<link linkend="autovacuum-priority">自動バキュームの優先順位付け</link>は、新しいスコアリングシステムを通じて行われるようになりました。
+     </para>
+    </listitem>
+   </itemizedlist>
+
+   <para>
+<!--
+    The above items and other new features of
+    <productname>PostgreSQL</productname> 19 are explained in more detail
+    in the sections below.
+-->
+<productname>PostgreSQL</productname> 19の上記の項目とその他の新機能は次節でより詳しく説明されます。
+   </para>
+
+  </sect2>
+
+  <sect2  id="release-19-migration">
+
+<!--
+   <title>Migration to Version 19</title>
+-->
+   <title>バージョン19への移行</title>
+
+   <para>
+<!--
+    A dump/restore using <xref linkend="app-pg-dumpall"/> or use of
+    <xref linkend="pgupgrade"/> or logical replication is required for
+    those wishing to migrate data from any previous release.  See <xref
+    linkend="upgrading"/> for general information on migrating to new
+    major releases.
+-->
+以前のリリースからデータを移行したい時は、どのリリースについても、<xref linkend="app-pg-dumpall"/>を利用したダンプとリストア、あるいは<xref linkend="pgupgrade"/>や論理レプリケーションの使用が必要です。
+新たなメジャーバージョンへの移行に関する一般的な情報については<xref linkend="upgrading"/>を参照してください。
+   </para>
+
+   <para>
+<!--
+    Version 19 contains a number of changes that may affect compatibility
+    with previous releases.  Observe the following incompatibilities:
+-->
+バージョン19には、以前のバージョンとの互換性に影響するかもしれない多数の変更点が含まれています。
+以下の非互換性に注意してください。
+   </para>
+
+   <itemizedlist>
+<!--
+Author: Nathan Bossart <nathan@postgresql.org>
+2026-02-11 [1d92e0c2c] Add password expiration warnings.
+-->
+
+    <listitem>
+     <para>
+<!--
+      Add server variable <link
+      linkend="guc-password-expiration-warning-threshold"><varname>password_expiration_warning_threshold</varname></link>
+      to warn about password expiration (Gilles Darold, Nathan Bossart)
+-->
+《未レビュー》パスワードの有効期限が切れたことを警告する、サーバ変数<link linkend="guc-password-expiration-warning-threshold"><varname>password_expiration_warning_threshold</varname></link>を追加しました。
+(Gilles Darold, Nathan Bossart)
+      <ulink url="&commit_baseurl;1d92e0c2c">&sect;</ulink>
+     </para>
+
+     <para>
+<!--
+      The default warning period is seven days.
+-->
+《未レビュー》デフォルトの警告期間は7日間です。
+     </para>
+    </listitem>
+
+<!--
+Author: Nathan Bossart <nathan@postgresql.org>
+2026-02-23 [bc60ee860] Warn upon successful MD5 password authentication.
+-->
+
+    <listitem>
+     <para>
+<!--
+      Issue a warning after successful MD5 password authentication
+      (Nathan Bossart)
+-->
+《未レビュー》MD5パスワードの認証に成功した後、警告を発行するようになりました。
+(Nathan Bossart)
+      <ulink url="&commit_baseurl;bc60ee860">&sect;</ulink>
+     </para>
+
+     <para>
+<!--
+      The warning can be disabled via server variable <link
+      linkend="guc-md5-password-warnings"><varname>md5_password_warnings</varname></link>.
+      MD5 passwords were marked as deprecated in
+      <productname>PostgreSQL</productname> 18.
+-->
+《未レビュー》サーバ変数<link linkend="guc-md5-password-warnings"><varname>MD5_password_warnings</varname></link>を介して警告を無効にすることができます。
+MD5パスワードは<productname>PostgreSQL</productname> 18で非推奨とマークされました。
+     </para>
+    </listitem>
+
+<!--
+Author: Thomas Munro <tmunro@postgresql.org>
+2026-04-08 [a1643d40b] Remove RADIUS support.
+-->
+
+    <listitem>
+     <para>
+<!--
+      Remove <acronym>RADIUS</acronym> support (Thomas Munro)
+-->
+《未レビュー》<acronym>RADIUS</acronym>のサポートを削除しました。
+(Thomas Munro)
+      <ulink url="&commit_baseurl;a1643d40b">&sect;</ulink>
+     </para>
+
+     <para>
+<!--
+      <productname>PostgreSQL</productname> only supported
+      <acronym>RADIUS</acronym> over <acronym>UDP</acronym>, which is
+      unfixably insecure.
+-->
+《未レビュー》<productname>PostgreSQL</productname>は<acronym>UDP</acronym>上でのみ<acronym>RADIUS</acronym>をサポートしており、これは修正不可能なほど危険です。
+     </para>
+    </listitem>
+
+<!--
+Author: Tom Lane <tgl@sss.pgh.pa.us>
+2026-01-21 [457620845] Force standard_conforming_strings to always be ON.
+-->
+
+    <listitem>
+     <para>
+<!--
+      Force <link
+      linkend="guc-standard-conforming-strings"><varname>standard_conforming_strings</varname></link>
+      to always be <literal>on</literal> in the database server (Tom Lane)
+-->
+《未レビュー》<link linkend="guc-standard-conforming-strings"><varname>standard_conforming_strings</varname></link>を常に<literal>on</literal>にするようデータベースサーバ内で強制するようになりました。
+(Tom Lane)
+      <ulink url="&commit_baseurl;457620845">&sect;</ulink>
+     </para>
+
+     <para>
+<!--
+      Dumps created using
+      pre-<productname>PostgreSQL</productname> 19 versions of <link
+      linkend="app-pgdump"><application>pg_dump</application></link>
+      or <link
+      linkend="app-pg-dumpall"><application>pg_dumpall</application></link>,
+      and using <literal>standard_conforming_strings = off</literal>,
+      will not properly load into <productname>PostgreSQL</productname>
+      19 and later servers.  Users should create dumps using
+      <productname>PostgreSQL</productname> 19 or later versions of
+      these applications, or use <literal>standard_conforming_strings =
+      on</literal>.
+-->
+《未レビュー》<productname>PostgreSQL</productname> 19より前のバージョンの<link linkend="app-pgdump"><application>pg_dump</application></link>または<link linkend="app-pg-dumpall"><application>pg_dumpall</application></link>と<literal>standard_conforming_strings = off</literal>を使用して作成されたダンプは、<productname>PostgreSQL</productname> 19以降のサーバに正しくロードされません。
+ユーザは、<productname>PostgreSQL</productname> 19以降のバージョンのこれらのアプリケーションを使用してダンプを作成するか、<literal>standard_conforming_strings = on</literal>を使用する必要があります。
+     </para>
+
+     <para>
+<!--
+      Client applications still support operations with servers
+      having <literal>standard_conforming_strings = off</literal>,
+      for compatibility with old servers.  The server variable
+      <varname>escape_string_warning</varname> has been removed as
+      unnecessary.
+-->
+《未レビュー》クライアントアプリケーションは、依然として<literal>standard_conforming_strings = off</literal>の古いサーバを持つ場合の操作をサポートしています。
+互換性のため、サーバ変数<varname>escape_string_warning</varname>は不要として削除されました。
+     </para>
+    </listitem>
+
+<!--
+Author: Andrew Dunstan <andrew@dunslane.net>
+2026-02-23 [b380a56a3] Disallow CR and LF in database, role, and tablespace nam
+-->
+
+    <listitem>
+     <para>
+<!--
+      Disallow carriage returns and line feeds in database, role, and
+      tablespace names (Mahendra Singh Thalor)
+-->
+《未レビュー》データベース、ロール、およびテーブルスペースの名前では、キャリッジリターンと改行は許可されなくなりました。
+(Mahendra Singh Thalor)
+      <ulink url="&commit_baseurl;b380a56a3">&sect;</ulink>
+     </para>
+
+     <para>
+<!--
+      <link
+      linkend="pgupgrade"><application>pg_upgrade</application></link>
+      will also disallow upgrading of clusters that use such names.
+      This was changed to avoid security problems.
+-->
+《未レビュー》<link linkend="pgupgrade"><application>pg_upgrade</application></link>は、そのような名前を使用するクラスタのアップグレード処理も許可しなくなりました。
+これは、セキュリティの問題を回避するために変更されました。
+     </para>
+    </listitem>
+
+<!--
+Author: Tom Lane <tgl@sss.pgh.pa.us>
+2026-01-08 [b3b0b4571] Create btree_gist v1.9, in which inet/cidr opclasses are
+Author: Tom Lane <tgl@sss.pgh.pa.us>
+2026-01-08 [b352d3d80] Mark GiST inet_ops as opcdefault, and deal with ensuing
+-->
+
+    <listitem>
+     <para>
+<!--
+      Change the default index opclasses for <link
+      linkend="datatype-net-types"><type>inet</type></link> and <link
+      linkend="datatype-net-types"><type>cidr</type></link> data types
+      from <xref linkend="btree-gist"/> to <link linkend="gist">GiST</link>
+      (Tom Lane)
+-->
+《未レビュー》<link linkend="datatype-net-types"><type>inet</type></link>および<link linkend="datatype-net-types"><type>cidr</type></link>データ型のインデックス演算クラスを<xref linkend="btree-gist"/>から<link linkend="gist">GiST</link>にデフォルトを変更します。
+(Tom Lane)
+      <ulink url="&commit_baseurl;b3b0b4571">&sect;</ulink>
+      <ulink url="&commit_baseurl;b352d3d80">&sect;</ulink>
+     </para>
+
+     <para>
+<!--
+      The <xref linkend="btree-gist"/>
+      <type>inet</type>/<type>cidr</type> opclasses are broken
+      because they can exclude rows that should be returned.  <link
+      linkend="pgupgrade"><application>pg_upgrade</application></link>
+      will disallow upgrading of clusters with <xref linkend="btree-gist"/>
+      <type>inet</type>/<type>cidr</type> indexes.
+-->
+《未レビュー》<xref linkend="btree-gist"/><type>inet</type>/<type>CIDR</type>演算クラスは、返されるべき行を除外できるため、破損していました。
+<link linkend="pgupgrade"><application>pg_upgrade</application></link>は<xref linkend="btree-gist"/><type>inet</type>/<type>CIDR</type>インデックスを持つクラスタのアップグレード処理を許可しなくなりました。
+     </para>
+    </listitem>
+
+<!--
+Author: Tom Lane <tgl@sss.pgh.pa.us>
+2026-04-06 [21c69dc73] Disallow system columns in COPY FROM WHERE conditions.
+-->
+
+    <listitem>
+     <para>
+<!--
+      Disallow system columns from being used in <link
+      linkend="sql-copy"><command>COPY FROM ... WHERE</command></link>
+      (Tom Lane)
+-->
+《未レビュー》<link linkend="sql-copy"><command>COPY FROM ... WHERE</command></link>でシステム列を使用できなくなりました。
+(Tom Lane)
+      <ulink url="&commit_baseurl;21c69dc73">&sect;</ulink>
+     </para>
+
+     <para>
+<!--
+      The values of such columns were not well-defined.
+-->
+《未レビュー》このような列の値は明確に定義されていなかったためです。
+     </para>
+    </listitem>
+
+<!--
+Author: Richard Guo <rguo@postgresql.org>
+2026-05-01 [8d829f5a0] Fix JSON_ARRAY(query) empty set handling and view depars
+-->
+
+    <listitem>
+     <para>
+<!--
+      Change a <link
+      linkend="functions-json"><function>json_array()</function></link>
+      call which returns no rows to return an empty <acronym>JSON</acronym>
+      array (Richard Guo)
+-->
+《未レビュー》行を返さない<link linkend="functions-json"><function>json_array()</function></link>呼び出しを空の<acronym>JSON</acronym>配列に変更します。
+(Richard Guo)
+      <ulink url="&commit_baseurl;8d829f5a0">&sect;</ulink>
+     </para>
+
+     <para>
+<!--
+      This previously returned <literal>NULL</literal>.
+-->
+《未レビュー》これは以前は<literal>NULL</literal>を返していました。
+     </para>
+    </listitem>
+
+<!--
+Author: Etsuro Fujita <efujita@postgresql.org>
+2026-04-05 [de28140de] postgres_fdw: Inherit the local transaction's access/def
+-->
+
+    <listitem>
+     <para>
+<!--
+      Cause transactions to pass their <literal>READ ONLY</literal>
+      and <literal>DEFERRABLE</literal> status to <xref
+      linkend="postgres-fdw"/> sessions (Etsuro Fujita)
+-->
+《未レビュー》トランザクションは、その<literal>READ ONLY</literal>および<literal>DEFERRABLE</literal>ステータスを<xref linkend="postgres-fdw"/>セッションに渡すようになりました。
+(Etsuro Fujita)
+      <ulink url="&commit_baseurl;de28140de">&sect;</ulink>
+     </para>
+
+     <para>
+<!--
+      This means <literal>READ ONLY</literal> transactions can no longer
+      modify rows processed by <xref linkend="postgres-fdw"/> sessions.
+-->
+《未レビュー》つまり、<literal>READ ONLY</literal>トランザクションは<xref linkend="postgres-fdw"/>セッションで処理された行を変更できなくなりました。
+     </para>
+    </listitem>
+
+<!--
+Author: Heikki Linnakangas <heikki.linnakangas@iki.fi>
+2026-04-03 [79534f906] Change default of max_locks_per_transaction to 128
+-->
+
+    <listitem>
+     <para>
+<!--
+      Change default of <link
+      linkend="guc-max-locks-per-transaction"><varname>max_locks_per_transaction</varname></link>
+      from 64 to 128 (Heikki Linnakangas)
+-->
+《未レビュー》<link linkend="guc-max-locks-per-transaction"><varname>max_locks_per_transaction</varname></link>のデフォルトを64から128に変更します。
+(Heikki Linnakangas)
+      <ulink url="&commit_baseurl;79534f906">&sect;</ulink>
+     </para>
+
+     <para>
+<!--
+      Lock size allocation has changed, so effectively settings must now
+      be doubled to match their capacity in previous releases.
+-->
+《未レビュー》ロックサイズの割り当てが変更されたため、以前のリリースでは、設定を倍にしてその容量に合わせる必要がありました。
+     </para>
+    </listitem>
+
+<!--
+Author: Thomas Munro <tmunro@postgresql.org>
+2026-04-08 [d1c01b79d] aio: Adjust I/O worker pool automatically.
+-->
+
+    <listitem>
+     <para>
+<!--
+      Remove server variable <varname>io_workers</varname> (Thomas Munro)
+-->
+《未レビュー》サーバ変数<varname>io_workers</varname>が削除されました。
+(Thomas Munro)
+      <ulink url="&commit_baseurl;d1c01b79d">&sect;</ulink>
+     </para>
+
+     <para>
+<!--
+      This has been replaced by four new variables;  see <xref
+      linkend="release-19-performance"/>.
+-->
+《未レビュー》これは、4つの新しい変数に置き換えられました。
+詳細は<xref linkend="release-19-performance"/>を参照してください。
+     </para>
+    </listitem>
+
+<!--
+Author: Tomas Vondra <tomas.vondra@postgresql.org>
+2026-04-02 [7f8c88c2b] jit: Change the default to off.
+-->
+
+    <listitem>
+     <para>
+<!--
+      Change <link linkend="jit"><acronym>JIT</acronym></link> to be
+      disabled by default (Jelte Fennema-Nio)
+-->
+《未レビュー》<link linkend="jit"><acronym>JIT</acronym></link>がデフォルトで無効になるように変更されました。
+(Jelte Fennema-Nio)
+      <ulink url="&commit_baseurl;7f8c88c2b">&sect;</ulink>
+     </para>
+
+     <para>
+<!--
+      Previously <acronym>JIT</acronym> was enabled by default,
+      and activated based on optimizer costs, but this costing has
+      been determined to be unreliable.  This change requires sites
+      that are doing many large analytical queries to manually enable
+      <acronym>JIT</acronym>.
+-->
+《未レビュー》以前は、<acronym>JIT</acronym>はデフォルトによって有効にされ、オプティマイザコストに基づいてアクティブ化されていましたが、このコスト計算は信頼できないと判断されました。
+この変更により、多くの大規模分析クエリを実行しているサイトでは、<acronym>JIT</acronym>を手動で有効にする必要があります。
+     </para>
+    </listitem>
+
+<!--
+Author: Masahiko Sawada <msawada@postgresql.org>
+2026-11-02 [8628df889] Make parallel vacuum processes share the cost limit.
+-->
+
+    <listitem>
+     <para>
+<!--
+      Change <link linkend="parallel-vacuum">parallel vacuum</link>
+      leaders and workers to share the cost-based vacuum delay limit
+      (Bharath Rupireddy)
+-->
+《未レビュー》<link linkend="parallel-vacuum">パラレルバキューム</link>のリーダーとワーカーを、コストを拠点とするバキューム遅延の制限を共有するように変更します。
+(Bharath Rupireddy)
+      <ulink url="&commit_baseurl;8628df889">&sect;</ulink>
+     </para>
+
+     <para>
+<!--
+      Previously each worker process slept based only on
+      the cost it incurred itself, so a parallel vacuum
+      could consume several times the budget set by <link
+      linkend="guc-vacuum-cost-limit"><varname>vacuum_cost_limit</varname></link>.
+      With this change, <link
+      linkend="sql-vacuum"><command>VACUUM</command></link> with parallel
+      workers and cost-based delay enabled might run slower than in
+      previous releases.
+-->
+《未レビュー》これまでは、各ワーカープロセスは、発生したコスト自分自身のみに基づいてスリープしていたため、パラレルバキュームは<link linkend="guc-vacuum-cost-limit"><varname>vacuum_cost_limit</varname></link>で設定された予算の数倍を消費する可能性がありました。
+この変更により、パラレルワーカーを持つ<link linkend="sql-vacuum"><command>VACUUM</command></link>およびコストベースの遅延が有効になっている場合、以前のリリースよりも実行速度が遅くなる可能性があります。
+     </para>
+    </listitem>
+
+<!--
+Author: Amit Kapila <akapila@postgresql.org>
+2025-11-18 [3edaf29fa] Rename two columns in pg_stat_subscription_stats.
+-->
+
+    <listitem>
+     <para>
+<!--
+      Rename column <structfield>sync_error_count</structfield>
+      to <structfield>sync_table_error_count</structfield>
+      in system view <link
+      linkend="pg-stat-subscription-stats"><structname>pg_stat_subscription_stats</structname></link>
+      (Vignesh C)
+-->
+《未レビュー》システムビュー内の列の名前を<structfield>sync_error_count</structfield>から<structfield>sync_table_error_count</structfield>
+<link linkend="pg-stat-subscription-stats"><structname>pg_stat_subscription_stats</structname></link>に変更されました。
+(Vignesh C)
+      <ulink url="&commit_baseurl;3edaf29fa">&sect;</ulink>
+     </para>
+
+     <para>
+<!--
+      This is necessary since sequence errors are now tracked separately.
+-->
+《未レビュー》これは、シーケンスのエラーが個別に追跡されるようになったために必要です。
+     </para>
+    </listitem>
+
+<!--
+Author: Andres Freund <andres@anarazel.de>
+2025-12-03 [6c5c393b7] Rename BUFFERPIN wait event class to BUFFER
+-->
+
+    <listitem>
+     <para>
+<!--
+      Rename wait event <emphasis>type</emphasis>
+      <literal>BUFFERPIN</literal> to <literal>BUFFER</literal>
+      and rename wait event <literal>BufferPin</literal> to
+      <literal>BufferCleanup</literal> (Andres Freund)
+-->
+《未レビュー》待機イベント<emphasis>タイプ</emphasis>の名前を<literal>BUFFERPIN</literal>から<literal>BUFFER</literal>に変更し、待機イベントの名前を<literal>BufferPin</literal>から<literal>BufferCleanup</literal>に変更されました。
+(Andres Freund)
+      <ulink url="&commit_baseurl;6c5c393b7">&sect;</ulink>
+     </para>
+    </listitem>
+
+<!--
+Author: Andres Freund <andres@anarazel.de>
+2026-01-15 [fcb9c977a] bufmgr: Implement buffer content locks independently of
+-->
+
+    <listitem>
+     <para>
+<!--
+      Remove wait event <literal>BufferContent</literal> and add
+      more precise wait events <literal>BufferShared</literal>,
+      <literal>BufferShareExclusive</literal>, and
+      <literal>BufferExclusive</literal> (Andres Freund)
+-->
+《未レビュー》待機イベント<literal>BufferContent</literal>を削除し、より正確な待機イベント<literal>BufferShared</literal>、<literal>BufferShareExclusive</literal>、および<literal>BufferExclusive</literal>を追加されました。
+(Andres Freund)
+      <ulink url="&commit_baseurl;fcb9c977a">&sect;</ulink>
+     </para>
+    </listitem>
+
+<!--
+Author: Tom Lane <tgl@sss.pgh.pa.us>
+2025-12-30 [bc6374cd7] Change IndexAmRoutines to be statically-allocated struct
+-->
+
+    <listitem>
+     <para>
+<!--
+      Change index access method handlers to use a static <link
+      linkend="indexam"><structname>IndexAmRoutines</structname></link>
+      structure, rather than dynamically allocated ones (Matthias van
+      de Meent)
+-->
+《未レビュー》動的に割り当てられるメソッド構造体ではなく、インデックスアクセス<link linkend="indexam"><structname>IndexAmRoutines</structname></link>構造体を使用するように静的SLハンドラを変更されました。
+(Matthias van de Meent)
+      <ulink url="&commit_baseurl;bc6374cd7">&sect;</ulink>
+     </para>
+    </listitem>
+
+<!--
+Author: Robert Haas <rhaas@postgresql.org>
+2026-03-09 [91f33a2ae] Replace get_relation_info_hook with build_simple_rel_hoo
+-->
+
+    <listitem>
+     <para>
+<!--
+      Remove optimizer hook get_relation_info_hook and add better-placed
+      hook build_simple_rel_hook (Robert Haas)
+-->
+《未レビュー》オプティマイザフックget_relation_info_hookを削除し、より適切な位置にあるフックbuild_simple_rel_hookを追加されました。
+(Robert Haas)
+      <ulink url="&commit_baseurl;91f33a2ae">&sect;</ulink>
+     </para>
+    </listitem>
+
+<!--
+Author: Álvaro Herrera <alvherre@kurilemu.de>
+2026-06-26 [4df5fe383] 2026-06-26 Make crosstabview honor boolean/null display
+-->
+
+    <listitem>
+     <para>
+<!--
+      Change <link
+      linkend="app-psql"><application>psql</application></link>'s
+      <literal>\crosstabview</literal> command to honor the <literal>\pset
+      null</literal> setting (Chao Li)
+-->
+《未レビュー》<link linkend="app-psql"><application>psql</application></link>の<literal>\crosstabview</literal>コマンドを<literal>\pset null</literal>設定を尊重するように変更されました。
+(Chao Li)
+      <ulink url="&commit_baseurl;4df5fe383">&sect;</ulink>
+     </para>
+    </listitem>
+
+<!--
+Author: Jeff Davis <jdavis@postgresql.org>
+2025-10-21 [e113f9c102b] tsearch: use database default collation for parsing.
+-->
+
+    <listitem>
+     <para>
+<!--
+      Change <link linkend="textsearch">full text search</link> and
+      <application><xref linkend="pgtrgm"/></application> to use the
+      database's locale provider for character classification when parsing
+      text (Jeff Davis)
+-->
+《未レビュー》<link linkend="textsearch">全文テキスト検索</link>および<application><xref linkend="pgtrgm"/></application>の文字分類にデータベースのロケールプロバイダを使用するように変更されました。
+(Jeff Davis)
+      <ulink url="&commit_baseurl;e113f9c102b">&sect;</ulink>
+     </para>
+
+     <para>
+<!--
+      Previously, characters were classified using libc,
+      regardless of the locale provider.  In databases with a
+      locale provider other than libc (e.g., <literal>ICU</literal>,
+      <literal>builtin</literal>) and where the locale configured
+      through that locale provider behaves differently from the
+      <literal>LC_CTYPE</literal> setting configured for the database,
+      particularly a LC_CTYPE of <literal>C</literal>, the output
+      of some full text search and <application>pg_trgm</application>
+      functions could change.  When upgrading such databases using <link
+      linkend="pgupgrade"><application>pg_upgrade</application></link>,
+      it is recommended to reindex all indexes which use full text search
+      and <application>pg_trgm</application> after the upgrade, and to
+      recompute any stored <type>tsvector</type> values.
+-->
+《未レビュー》これまでは、ロケールプロバイダに関係なく、libcを使用して文字が分類されていました。
+libc以外のロケールプロバイダ（<literal>ICU</literal>,<literal>builtin</literal>など）を使用するデータベースで、そのロケールプロバイダを介して構成されたロケールが<literal>LC_CTYPE</literal>データベースに構成された設定、特に<literal>C</literal>のLC_CTYPEではと異なる動作をする場合、一部の全文テキスト検索および<application>pg_trgm</application>関数の出力が変更される可能性があります。
+<link linkend="pgupgrade"><application>pg_upgrade</application></link>を使用してこのようなデータベースをアップグレード処理する場合は、全文テキスト検索および<application>pg_trgm</application>アップグレードの後に使用するすべてのインデックスをインデックス再作成し、格納されている<type>tsvector</type>値を再計算することをお勧めします。
+     </para>
+    </listitem>
+
+<!--
+Author: Peter Eisentraut <peter@eisentraut.org>
+2026-01-12 [e39ece034] Make dmetaphone collation-aware
+Author: Jeff Davis <jdavis@postgresql.org>
+2026-01-12 [b96a9fd76f3] fuzzystrmatch: use pg_ascii_toupper().
+-->
+
+    <listitem>
+     <para>
+<!--
+      Change how <xref linkend="fuzzystrmatch"/> functions handle
+      non-<acronym>ASCII</acronym> characters (Peter Eisentraut, Jeff
+      Davis)
+-->
+《未レビュー》非<acronym>ASCII文字</acronym>のハンドルでの<xref linkend="fuzzystrmatch"/>の動作が変更されました。
+(Peter Eisentraut, Jeff Davis)
+      <ulink url="&commit_baseurl;e39ece034">&sect;</ulink>
+      <ulink url="&commit_baseurl;b96a9fd76f3">&sect;</ulink>
+     </para>
+
+     <para>
+<!--
+      <function>dmetaphone()</function> and
+      <function>dmetaphone_alt()</function> now upper-case their input
+      using the database's default collation rather than always using libc,
+      and <function>soundex()</function>, <function>metaphone()</function>,
+      and <function>difference()</function>
+      now treat only <acronym>ASCII</acronym>
+      letters as letters.  When upgrading with <link
+      linkend="pgupgrade"><application>pg_upgrade</application></link>,
+      it is recommended to reindex any indexes that use these functions
+      after the upgrade.
+-->
+《未レビュー》<function>dmetaphone()</function>と<function>dmetaphone_alt()</function>は現在、常にlibcを使用するのではなく、ケースのデフォルト照合順序を使用して入力をデータベースアップグレード処理するように変更されました。
+また、<function>soundex()</function>、<function>metaphone()</function>、および<function>difference()</function>は現在、<acronym>ASCII文字</acronym>のみを文字として扱うように変更されました。
+<link linkend="pgupgrade"><application>pg_upgrade</application></link>でインデックス再作成する場合、アップグレードの後にこれらの関数を使用するインデックスをアッパーすることをお勧めされました。
+     </para>
+    </listitem>
+
+<!--
+Author: Thomas Munro <tmunro@postgresql.org>
+2026-04-08 [77645d44e] Remove MULE_INTERNAL encoding.
+-->
+
+    <listitem>
+     <para>
+<!--
+      Remove <literal>MULE_INTERNAL</literal> encoding (Thomas Munro)
+-->
+《未レビュー》<literal>MULE_INTERNAL</literal>エンコーディングが削除されました。
+(Thomas Munro)
+      <ulink url="&commit_baseurl;77645d44e">&sect;</ulink>
+     </para>
+
+     <para>
+<!--
+      This encoding was complex and rarely used.  Databases using it will
+      need to be dumped and restored with a different encoding.
+-->
+《未レビュー》このエンコーディングは複雑で、ほとんど使用されていませんでした。
+このエンコーディングを使用しているデータベースは、ダンプし、別のエンコーディングで復元する必要があります。
+     </para>
+    </listitem>
+
+   </itemizedlist>
+
+  </sect2>
+<!-- split-release-19-1-end -->

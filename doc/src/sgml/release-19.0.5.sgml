@@ -1,0 +1,1157 @@
+<!-- 警告：このファイルは直接編集しないでください！
+1. release-19.sgmlを編集したら、split-releasenote.shを起動します。
+2. すると各リリースごとにrelease-19.M.K.sgml（Mはマイナーバージョン、Kは0が骨組み、1以降が分割したファイル）が生成されます。
+3. release-19.sgmlとともに、生成されたファイルのうち変更されたものをcommit/pushしてpull requestを作成してください。
+4. レビューは生成されたファイルに対して行います。
+5. 指摘された点があればrelease-19.sgmlに反映し、1に戻ります。
+6. release-19.sgmlの変更がなければ、pull requestをマージして終了です。お疲れ様でした！
+-->
+<!-- split-release-19-5-start -->
+   <sect3 id="release-19-server-apps">
+<!--
+    <title>Server Applications</title>
+-->
+    <title>サーバアプリケーション</title>
+
+    <itemizedlist>
+<!--
+Author: Michael Paquier <michael@paquier.xyz>
+2026-01-27 [c32fb29e9] Include extended statistics data in pg_dump
+-->
+
+     <listitem>
+      <para>
+<!--
+       Allow <link
+       linkend="app-pgdump"><application>pg_dump</application></link>
+       to include restorable extended statistics (Corey Huinker)
+-->
+《未レビュー》復元可能な拡張統計を<link linkend="app-pgdump"><application>pg_dump</application></link>に含められるようになりました。
+(Corey Huinker)
+       <ulink url="&commit_baseurl;c32fb29e9">&sect;</ulink>
+      </para>
+     </listitem>
+
+<!--
+Author: Fujii Masao <fujii@postgresql.org>
+2025-08-20 [6429e5b77] vacuumdb: Make vacuumdb - -analyze-only process partition
+Author: Fujii Masao <fujii@postgresql.org>
+2026-06-03 [95b6ec52e] vacuumdb: Fix - -analyze-in-stages skipping partitioned t
+-->
+
+     <listitem>
+      <para>
+<!--
+       Change <link
+       linkend="app-vacuumdb"><application>vacuumdb</application></link>'s
+       <option>&#45;-analyze-only</option> and
+       <option>&#45;-analyze-in-stages</option> options to analyze partitioned
+       tables when no targets are specified (Laurenz Albe, Mircea Cadariu,
+       Chao Li)
+-->
+《未レビュー》対象が指定されていない場合、<link linkend="app-vacuumdb"><application>vacuumdb</application></link>の<option>--analyze-only</option>および<option>--analyze-in-stages</option>オプションでパーティションテーブルを分析するように変更しました。
+(Laurenz Albe, Mircea Cadariu, Chao Li)
+       <ulink url="&commit_baseurl;6429e5b77">&sect;</ulink>
+       <ulink url="&commit_baseurl;95b6ec52e">&sect;</ulink>
+      </para>
+
+      <para>
+<!--
+       Previously it skipped partitioned tables.
+       This now matches the behavior of <link
+       linkend="sql-analyze"><command>ANALYZE</command></link>.
+-->
+《未レビュー》従来はパーティションテーブルがスキップされていました。
+この変更により、<link linkend="sql-analyze"><command>ANALYZE</command></link>と同じ動作になります。
+      </para>
+     </listitem>
+
+<!--
+Author: Nathan Bossart <nathan@postgresql.org>
+2025-12-09 [d107176d2] vacuumdb: Add - -dry-run.
+-->
+
+     <listitem>
+      <para>
+<!--
+       Allow <link
+       linkend="app-vacuumdb"><application>vacuumdb</application></link>
+       to report its commands without running them using option
+       <option>&#45;-dry-run</option> (Corey Huinker)
+-->
+《未レビュー》オプション<option>--dry-run</option>を指定すると、<link linkend="app-vacuumdb"><application>vacuumdb</application></link>はコマンドを実行せずに表示できるようになりました。
+(Corey Huinker)
+       <ulink url="&commit_baseurl;d107176d2">&sect;</ulink>
+      </para>
+     </listitem>
+
+<!--
+Author: Andrew Dunstan <andrew@dunslane.net>
+2026-03-20 [b3cf461b3] pg_verifybackup: Enable WAL parsing for tar-format backu
+-->
+
+     <listitem>
+      <para>
+<!--
+       Allow <link
+       linkend="app-pgverifybackup"><application>pg_verifybackup</application></link>
+       to read <acronym>WAL</acronym> files stored in
+       <application>tar</application> archives (Amul Sul)
+-->
+《未レビュー》<link linkend="app-pgverifybackup"><application>pg_verifybackup</application></link>で、<application>tar</application>アーカイブ内の<acronym>WAL</acronym>ファイルを読み込めるようになりました。
+(Amul Sul)
+       <ulink url="&commit_baseurl;b3cf461b3">&sect;</ulink>
+      </para>
+
+      <para>
+<!--
+       Add option <option>&#45;-wal-path</option> as an alias for the existing
+       and deprecated <option>&#45;-wal-directory</option> option.
+-->
+《未レビュー》既存の非推奨オプション<option>--wal-directory</option>の別名として、<option>--wal-path</option>を追加しました。
+      </para>
+     </listitem>
+
+<!--
+Author: Andrew Dunstan <andrew@dunslane.net>
+2026-03-20 [b15c15139] pg_waldump: Add support for reading WAL from tar archive
+-->
+
+     <listitem>
+      <para>
+<!--
+       Allow <link
+       linkend="pgwaldump"><application>pg_waldump</application></link>
+       to read <acronym>WAL</acronym> files stored in
+       <application>tar</application> archives (Amul Sul)
+-->
+《未レビュー》<link linkend="pgwaldump"><application>pg_waldump</application></link>で、<application>tar</application>アーカイブ内の<acronym>WAL</acronym>ファイルを読み込めるようになりました。
+(Amul Sul)
+       <ulink url="&commit_baseurl;b15c15139">&sect;</ulink>
+      </para>
+     </listitem>
+
+<!--
+Author: Nathan Bossart <nathan@postgresql.org>
+2025-09-08 [3bcfcd815] pg_upgrade: Transfer pg_largeobject_metadata's files whe
+Author: Nathan Bossart <nathan@postgresql.org>
+2026-02-09 [158408fef] pg_upgrade: Fix handling of pg_largeobject_metadata.
+Author: Nathan Bossart <nathan@postgresql.org>
+2025-07-18 [161a3e8b6] pg_upgrade: Use COPY for large object metadata.
+Author: Nathan Bossart <nathan@postgresql.org>
+2026-02-16 [b33f75361] pg_upgrade: Use COPY for LO metadata for upgrades from
+-->
+
+     <listitem>
+      <para>
+<!--
+       Improve performance of <link
+       linkend="pgupgrade"><application>pg_upgrade</application></link>
+       copying large object metadata (Nathan Bossart)
+-->
+《未レビュー》<link linkend="pgupgrade"><application>pg_upgrade</application></link>でラージオブジェクトのメタデータをコピーする処理を高速化しました。
+(Nathan Bossart)
+       <ulink url="&commit_baseurl;3bcfcd815">&sect;</ulink>
+       <ulink url="&commit_baseurl;158408fef">&sect;</ulink>
+       <ulink url="&commit_baseurl;161a3e8b6">&sect;</ulink>
+       <ulink url="&commit_baseurl;b33f75361">&sect;</ulink>
+      </para>
+
+      <para>
+<!--
+       Various methods are used, depending on the
+       <productname>PostgreSQL</productname> version of the old cluster.
+-->
+《未レビュー》旧クラスタの<productname>PostgreSQL</productname>のバージョンに応じて、異なる方法を使用します。
+      </para>
+     </listitem>
+
+<!--
+Author: Nathan Bossart <nathan@postgresql.org>
+2025-07-30 [412036c22] Teach pg_upgrade to handle in-place tablespaces.
+-->
+
+     <listitem>
+      <para>
+<!--
+       Allow <link
+       linkend="pgupgrade"><application>pg_upgrade</application></link> to
+       process non-default tablespaces stored in the <envar>PGDATA</envar>
+       directory (Nathan Bossart)
+-->
+《未レビュー》<link linkend="pgupgrade"><application>pg_upgrade</application></link>で、<envar>PGDATA</envar>ディレクトリ内に格納されたデフォルト以外のテーブル空間を処理できるようになりました。
+(Nathan Bossart)
+       <ulink url="&commit_baseurl;412036c22">&sect;</ulink>
+      </para>
+
+      <para>
+<!--
+       Previously such tablespaces generated an error.
+-->
+《未レビュー》従来は、このようなテーブル空間を指定するとエラーになっていました。
+      </para>
+     </listitem>
+
+<!--
+Author: Fujii Masao <fujii@postgresql.org>
+2025-11-07 [0ab208fa5] pgbench: Add - -continue-on-error option.
+-->
+
+     <listitem>
+      <para>
+<!--
+       Add <link
+       linkend="pgbench"><application>pgbench</application></link>
+       option <option>&#45;-continue-on-error</option> to continue after
+       <acronym>SQL</acronym> errors (Rintaro Ikeda, Yugo Nagata,
+       Fujii Masao)
+-->
+《未レビュー》<acronym>SQL</acronym>エラーが発生しても処理を続行する<link linkend="pgbench"><application>pgbench</application></link>のオプション<option>--continue-on-error</option>を追加しました。
+(Rintaro Ikeda, Yugo Nagata, Fujii Masao)
+       <ulink url="&commit_baseurl;0ab208fa5">&sect;</ulink>
+      </para>
+     </listitem>
+
+<!--
+Author: Tom Lane <tgl@sss.pgh.pa.us>
+2025-07-08 [0b096e379] Change pg_test_timing to measure in nanoseconds not micr
+Author: Tom Lane <tgl@sss.pgh.pa.us>
+2025-07-09 [9dcc76414] Minor tweaks for pg_test_timing.
+-->
+
+     <listitem>
+      <para>
+<!--
+       Improve the usability of <link
+       linkend="pgtesttiming"><application>pg_test_timing</application></link>
+       (Hannu Krosing, Tom Lane)
+-->
+《未レビュー》<link linkend="pgtesttiming"><application>pg_test_timing</application></link>の使いやすさが改善されました。
+(Hannu Krosing, Tom Lane)
+       <ulink url="&commit_baseurl;0b096e379">&sect;</ulink>
+       <ulink url="&commit_baseurl;9dcc76414">&sect;</ulink>
+      </para>
+
+      <para>
+<!--
+       Report nanoseconds instead of microseconds.  In addition to
+       histogram output, output a second table that reports exact timings,
+       with an optional cutoff set by <option>&#45;-cutoff</option>.
+-->
+《未レビュー》マイクロ秒ではなくナノ秒単位で報告します。
+ヒストグラム出力に加えて、正確な計測時間を示す表も出力します。
+この表には<option>--cutoff</option>で任意のしきい値を指定できます。
+      </para>
+     </listitem>
+
+    </itemizedlist>
+
+    <sect4 id="release-19-pg-createsubscriber">
+     <title><link linkend="app-pgcreatesubscriber"><application>pg_createsubscriber</application></link></title>
+
+     <itemizedlist>
+<!--
+Author: Amit Kapila <akapila@postgresql.org>
+2025-12-17 [85ddcc2f4] Support existing publications in pg_createsubscriber.
+-->
+
+      <listitem>
+       <para>
+<!--
+        Allow <link
+        linkend="app-pgcreatesubscriber"><application>pg_createsubscriber</application></link>
+        to ignore specified publications that already exist (Shubham
+        Khanna)
+-->
+《未レビュー》すでに存在するパブリケーションを指定した場合に、<link linkend="app-pgcreatesubscriber"><application>pg_createsubscriber</application></link>でそのパブリケーションを無視できるようになりました。
+(Shubham Khanna)
+        <ulink url="&commit_baseurl;85ddcc2f4">&sect;</ulink>
+       </para>
+
+       <para>
+<!--
+        Previously this generated an error.
+-->
+《未レビュー》従来は、この場合にエラーが発生していました。
+       </para>
+      </listitem>
+
+<!--
+Author: Michael Paquier <michael@paquier.xyz>
+2026-01-08 [639352d90] pg_createsubscriber: Improve handling of automated recov
+-->
+
+      <listitem>
+       <para>
+<!--
+        Change the way <link
+        linkend="app-pgcreatesubscriber"><application>pg_createsubscriber</application></link>
+        stores recovery parameters (Alyona Vinter)
+-->
+《未レビュー》<link linkend="app-pgcreatesubscriber"><application>pg_createsubscriber</application></link>がリカバリパラメータを保存する方法を変更しました。
+(Alyona Vinter)
+        <ulink url="&commit_baseurl;639352d90">&sect;</ulink>
+       </para>
+
+       <para>
+<!--
+        Changes are stored in optionally-included
+        <filename>pg_createsubscriber.conf</filename> rather than directly
+        in <filename>postgresql.auto.conf</filename>.
+-->
+《未レビュー》変更内容は<filename>postgresql.auto.conf</filename>に直接ではなく、任意で読み込まれる<filename>pg_createsubscriber.conf</filename>に保存されます。
+       </para>
+      </listitem>
+
+<!--
+Author: Amit Kapila <akapila@postgresql.org>
+2026-03-25 [6b5b7eae3] pg_createsubscriber: Add -l/- -logdir option to redirect
+-->
+
+      <listitem>
+       <para>
+<!--
+        Add <link
+        linkend="app-pgcreatesubscriber"><application>pg_createsubscriber</application></link>
+        option <option>-l</option>/<option>&#45;-logdir</option> to redirect
+        output to files (Gyan Sreejith, Hayato Kuroda)
+-->
+《未レビュー》出力をファイルにリダイレクトする<link linkend="app-pgcreatesubscriber"><application>pg_createsubscriber</application></link>のオプション<option>-l</option>/<option>--logdir</option>を追加しました。
+(Gyan Sreejith, Hayato Kuroda)
+        <ulink url="&commit_baseurl;6b5b7eae3">&sect;</ulink>
+       </para>
+      </listitem>
+
+     </itemizedlist>
+
+    </sect4>
+
+   </sect3>
+
+   <sect3 id="release-19-source-code">
+<!--
+    <title>Source Code</title>
+-->
+    <title>ソースコード</title>
+
+    <itemizedlist>
+<!--
+Author: Tom Lane <tgl@sss.pgh.pa.us>
+2026-02-23 [ecae09725] Cope with AIX's alignment woes by using _Pragma("pack").
+Author: Tom Lane <tgl@sss.pgh.pa.us>
+2026-02-23 [4a1b05caa] Restore AIX support.
+-->
+
+     <listitem>
+      <para>
+<!--
+       Restore support for <link
+       linkend="installation-notes-aix"><systemitem
+       class="osname">AIX</systemitem></link> (Aditya Kamath, Srirama
+       Kucherlapati, Peter Eisentraut)
+-->
+《未レビュー》<link linkend="installation-notes-aix"><systemitem class="osname">AIX</systemitem></link>のサポートを復活させました。
+(Aditya Kamath, Srirama Kucherlapati, Peter Eisentraut)
+       <ulink url="&commit_baseurl;ecae09725">&sect;</ulink>
+       <ulink url="&commit_baseurl;4a1b05caa">&sect;</ulink>
+      </para>
+
+      <para>
+<!--
+       This uses <application>gcc</application> and only supports 64-bit
+       builds.
+-->
+《未レビュー》<application>gcc</application>を使用し、64ビットビルドのみをサポートします。
+      </para>
+     </listitem>
+
+<!--
+Author: Tom Lane <tgl@sss.pgh.pa.us>
+2026-03-14 [0123ce131] Switch the semaphore API on Solaris to unnamed POSIX.
+-->
+
+     <listitem>
+      <para>
+<!--
+       Change <link linkend="installation-notes-solaris"><systemitem
+       class="osname">Solaris</systemitem></link> to use unnamed
+       <acronym>POSIX</acronym> semaphores (Tom Lane)
+-->
+《未レビュー》<link linkend="installation-notes-solaris"><systemitem class="osname">Solaris</systemitem></link>で名前なし<acronym>POSIX</acronym>セマフォを使用するように変更しました。
+(Tom Lane)
+       <ulink url="&commit_baseurl;0123ce131">&sect;</ulink>
+      </para>
+
+      <para>
+<!--
+       Previously it used System V semaphores.
+-->
+《未レビュー》従来はSystem Vセマフォを使用していました。
+      </para>
+     </listitem>
+
+<!--
+Author: Peter Eisentraut <peter@eisentraut.org>
+2025-07-01 [8fd9bb1d9] Enable MSVC conforming preprocessor
+-->
+
+     <listitem>
+      <para>
+<!--
+       Require <link
+       linkend="installation-notes-visual-studio"><application>Visual
+       Studio 2019</application></link> or later (Peter Eisentraut)
+-->
+《未レビュー》<link linkend="installation-notes-visual-studio"><application>Visual Studio 2019</application></link>以降が必要になりました。
+(Peter Eisentraut)
+       <ulink url="&commit_baseurl;8fd9bb1d9">&sect;</ulink>
+      </para>
+     </listitem>
+
+<!--
+Author: Peter Eisentraut <peter@eisentraut.org>
+2026-01-14 [2bc60f862] Enable Python Limited API for PL/Python on MSVC
+-->
+
+     <listitem>
+      <para>
+<!--
+       Allow <link
+       linkend="installation-notes-visual-studio"><productname>MSVC</productname></link>
+       to create <link
+       linkend="plpython"><application>PL/Python</application></link>
+       using the Python Limited <acronym>API</acronym> (Bryan Green)
+-->
+《未レビュー》<link linkend="installation-notes-visual-studio"><productname>MSVC</productname></link>でPython Limited <acronym>API</acronym>を使用して<link linkend="plpython"><application>PL/Python</application></link>をビルドできるようになりました。
+(Bryan Green)
+       <ulink url="&commit_baseurl;2bc60f862">&sect;</ulink>
+      </para>
+     </listitem>
+
+<!--
+Author: Nathan Bossart <nathan@postgresql.org>
+2026-01-07 [a516b3f00] MSVC: Support building for AArch64.
+-->
+
+     <listitem>
+      <para>
+<!--
+       Allow building on AArch64 using <link
+       linkend="installation-notes-visual-studio"><productname>MSVC</productname></link>
+       (Niyas Sait, Greg Burd, Dave Cramer)
+-->
+《未レビュー》<link linkend="installation-notes-visual-studio"><productname>MSVC</productname></link>を使ってAArch64向けにビルドできるようになりました。
+(Niyas Sait, Greg Burd, Dave Cramer)
+       <ulink url="&commit_baseurl;a516b3f00">&sect;</ulink>
+      </para>
+     </listitem>
+
+<!--
+Author: Álvaro Herrera <alvherre@kurilemu.de>
+2026-02-24 [65707ed9a] Add backtrace support for Windows using DbgHelp API
+-->
+
+     <listitem>
+      <para>
+<!--
+       Allow execution stack backtraces on <link
+       linkend="installation-notes-visual-studio"><application>Windows</application></link>
+       using <literal>DbgHelp</literal> (Bryan Green)
+-->
+《未レビュー》<link linkend="installation-notes-visual-studio"><application>Windows</application></link>で<literal>DbgHelp</literal>を使った実行スタックのバックトレースが可能になりました。
+(Bryan Green)
+       <ulink url="&commit_baseurl;65707ed9a">&sect;</ulink>
+      </para>
+     </listitem>
+
+<!--
+Author: Peter Eisentraut <peter@eisentraut.org>
+2025-08-26 [f5e0186f8] Raise C requirement to C11
+Author: Peter Eisentraut <peter@eisentraut.org>
+2025-09-11 [4fbe01514] Remove checks for no longer supported GCC versions
+-->
+
+     <listitem>
+      <para>
+<!--
+       Change the supported C language version to C11 (Peter Eisentraut)
+-->
+《未レビュー》サポートするC言語のバージョンをC11に変更しました。
+(Peter Eisentraut)
+       <ulink url="&commit_baseurl;f5e0186f8">&sect;</ulink>
+       <ulink url="&commit_baseurl;4fbe01514">&sect;</ulink>
+      </para>
+
+      <para>
+<!--
+       Previously C99 was used.
+-->
+《未レビュー》従来はC99を使用していました。
+      </para>
+     </listitem>
+
+<!--
+Author: Peter Eisentraut <peter@eisentraut.org>
+2026-04-01 [76f4b92ba] Use standard C23 and C++ attributes if available
+-->
+
+     <listitem>
+      <para>
+<!--
+       Use standard C23 and C++ attributes if available (Peter Eisentraut)
+-->
+《未レビュー》利用可能な場合は、標準のC23およびC++の属性を使用するようになりました。
+(Peter Eisentraut)
+       <ulink url="&commit_baseurl;76f4b92ba">&sect;</ulink>
+      </para>
+     </listitem>
+
+<!--
+Author: John Naylor <john.naylor@postgresql.org>
+2026-04-04 [5e13b0f24] Use AVX2 for calculating page checksums where available
+-->
+
+     <listitem>
+      <para>
+<!--
+       Use <acronym>AVX2</acronym> <acronym>CPU</acronym> instructions
+       for calculating <link linkend="checksums">page checksums</link>
+       (Matthew Sterrett, Andrew Kim)
+-->
+《未レビュー》<link linkend="checksums">ページチェックサム</link>の計算に<acronym>AVX2</acronym><acronym>CPU</acronym>命令を使用するようになりました。
+(Matthew Sterrett, Andrew Kim)
+       <ulink url="&commit_baseurl;5e13b0f24">&sect;</ulink>
+      </para>
+     </listitem>
+
+<!--
+Author: John Naylor <john.naylor@postgresql.org>
+2026-04-04 [fbc57f2bc] Compute CRC32C on ARM using the Crypto Extension where a
+-->
+
+     <listitem>
+      <para>
+<!--
+       Use <productname>ARM</productname> Crypto Extension to Compute
+       CRC32C (John Naylor)
+-->
+《未レビュー》<productname>ARM</productname>の暗号拡張機能を使ってCRC32Cを計算するようになりました。
+(John Naylor)
+       <ulink url="&commit_baseurl;fbc57f2bc">&sect;</ulink>
+      </para>
+     </listitem>
+
+<!--
+Author: Nathan Bossart <nathan@postgresql.org>
+2025-10-06 [ec8719ccb] Optimize hex_encode() and hex_decode() using SIMD.
+-->
+
+     <listitem>
+      <para>
+<!--
+       Change <link
+       linkend="functions-binarystring"><function>hex_encode()</function></link>
+       and <link
+       linkend="functions-binarystring"><function>hex_decode()</function></link>
+       to use <acronym>SIMD</acronym> <acronym>CPU</acronym> instructions
+       (Nathan Bossart, Chiranmoy Bhattacharya)
+-->
+《未レビュー》<link linkend="functions-binarystring"><function>hex_encode()</function></link>と<link linkend="functions-binarystring"><function>hex_decode()</function></link>で<acronym>SIMD</acronym><acronym>CPU</acronym>命令を使用するように変更しました。
+(Nathan Bossart, Chiranmoy Bhattacharya)
+       <ulink url="&commit_baseurl;ec8719ccb">&sect;</ulink>
+      </para>
+     </listitem>
+
+<!--
+Author: Peter Eisentraut <peter@eisentraut.org>
+2025-07-02 [f039c2244] meson: Increase minimum version to 0.57.2
+-->
+
+     <listitem>
+      <para>
+<!--
+       Require <link
+       linkend="install-meson"><application>Meson</application></link>
+       version 0.57.2 or later (Peter Eisentraut)
+-->
+《未レビュー》<link linkend="install-meson"><application>Meson</application></link>のバージョン0.57.2以降が必要になりました。
+(Peter Eisentraut)
+       <ulink url="&commit_baseurl;f039c2244">&sect;</ulink>
+      </para>
+     </listitem>
+
+<!--
+Author: Peter Eisentraut <peter@eisentraut.org>
+2026-02-23 [78727dcba] meson: allow disabling building/installation of static l
+-->
+
+     <listitem>
+      <para>
+<!--
+       Add <application>Meson</application> option to build both shared
+       and static libraries, or only shared (Peter Eisentraut)
+-->
+《未レビュー》共有ライブラリと静的ライブラリの両方、または共有ライブラリのみをビルドするための<application>Meson</application>オプションを追加しました。
+(Peter Eisentraut)
+       <ulink url="&commit_baseurl;78727dcba">&sect;</ulink>
+      </para>
+     </listitem>
+
+<!--
+Author: Peter Eisentraut <peter@eisentraut.org>
+2026-03-20 [57ee39795] Update Unicode data to Unicode 17.0.0
+-->
+
+     <listitem>
+      <para>
+<!--
+       Update <link linkend="collation-managing-standard">Unicode</link>
+       data to version 17.0.0 (Peter Eisentraut)
+-->
+《未レビュー》<link linkend="collation-managing-standard">Unicode</link>データをバージョン17.0.0に更新しました。
+(Peter Eisentraut)
+       <ulink url="&commit_baseurl;57ee39795">&sect;</ulink>
+      </para>
+     </listitem>
+
+<!--
+Author: Robert Haas <rhaas@postgresql.org>
+2025-10-08 [94f3ad396] Add planner_setup_hook and planner_shutdown_hook.
+Author: Robert Haas <rhaas@postgresql.org>
+2026-01-28 [4020b370f] Allow for plugin control over path generation strategies
+-->
+
+     <listitem>
+      <para>
+<!--
+       Add hooks <literal>planner_setup_hook</literal>,
+       <literal>planner_shutdown_hook</literal>,
+       <literal>joinrel_setup_hook</literal>, and
+       <literal>join_path_setup_hook</literal> (Robert Haas)
+-->
+《未レビュー》フック<literal>planner_setup_hook</literal>、<literal>planner_shutdown_hook</literal>、<literal>joinrel_setup_hook</literal>、および<literal>join_path_setup_hook</literal>を追加しました。
+(Robert Haas)
+       <ulink url="&commit_baseurl;94f3ad396">&sect;</ulink>
+       <ulink url="&commit_baseurl;4020b370f">&sect;</ulink>
+      </para>
+     </listitem>
+
+<!--
+Author: Tom Lane <tgl@sss.pgh.pa.us>
+2025-11-22 [b140c8d7a] Add SupportRequestInlineInFrom planner support request.
+-->
+
+     <listitem>
+      <para>
+<!--
+       Allow extensions to replace <link
+       linkend="xfunc-sql-functions-returning-set">set-returning
+       functions</link> in the <literal>FROM</literal> clause with
+       <acronym>SQL</acronym> queries (Paul A. Jungwirth)
+-->
+《未レビュー》拡張機能が、<literal>FROM</literal>句内の<link linkend="xfunc-sql-functions-returning-set">集合を返す関数</link>を<acronym>SQL</acronym>クエリで置き換えられるようになりました。
+(Paul A. Jungwirth)
+       <ulink url="&commit_baseurl;b140c8d7a">&sect;</ulink>
+      </para>
+     </listitem>
+
+<!--
+Author: Heikki Linnakangas <heikki.linnakangas@iki.fi>
+2025-12-09 [bd8d9c9bd] Widen MultiXactOffset to 64 bits
+-->
+
+     <listitem>
+      <para>
+<!--
+       Make <link linkend="functions-info-snapshot">multixact
+       members</link> 64-bit (Maxim Orlov)
+-->
+《未レビュー》<link linkend="functions-info-snapshot">マルチトランザクションのメンバ</link>を64ビットにしました。
+(Maxim Orlov)
+       <ulink url="&commit_baseurl;bd8d9c9bd">&sect;</ulink>
+      </para>
+     </listitem>
+
+<!--
+Author: Nathan Bossart <nathan@postgresql.org>
+2026-03-30 [bab2f27ea] Remove bits* typedefs.
+-->
+
+     <listitem>
+      <para>
+<!--
+       Change function prototypes to use <literal>uint*</literal> instead
+       of <literal>bit*</literal> typedefs (Nathan Bossart)
+-->
+《未レビュー》関数プロトタイプで、<literal>bit*</literal>型定義の代わりに<literal>uint*</literal>を使用するように変更しました。
+(Nathan Bossart)
+       <ulink url="&commit_baseurl;bab2f27ea">&sect;</ulink>
+      </para>
+     </listitem>
+
+<!--
+Author: Jacob Champion <jchampion@postgresql.org>
+2026-04-03 [d438a3659] oauth: Let validators provide failure DETAILs
+-->
+
+     <listitem>
+      <para>
+<!--
+       Allow OAuth validators to supply failure details (Jacob Champion)
+-->
+《未レビュー》OAuthバリデータが失敗の詳細を提供できるようになりました。
+(Jacob Champion)
+       <ulink url="&commit_baseurl;d438a3659">&sect;</ulink>
+      </para>
+
+      <para>
+<!--
+       This is done by setting the <link
+       linkend="oauth-validator-callback-validate"><structname>ValidatorModuleResult</structname></link>
+       structure member error_detail.
+-->
+《未レビュー》これは、<link linkend="oauth-validator-callback-validate"><structname>ValidatorModuleResult</structname></link>構造体のerror_detailメンバを設定して行います。
+      </para>
+     </listitem>
+
+<!--
+Author: Heikki Linnakangas <heikki.linnakangas@iki.fi>
+2026-04-06 [283e823f9] Introduce a new mechanism for registering shared memory
+-->
+
+     <listitem>
+      <para>
+<!--
+       Add simplified and improved
+       shared memory registration function <link
+       linkend="xfunc-shared-addin-at-startup"><function>ShmemRequestStruct()</function></link>
+       (Heikki Linnakangas, Ashutosh Bapat)
+-->
+《未レビュー》共有メモリ登録を簡素化・改善する関数<link linkend="xfunc-shared-addin-at-startup"><function>ShmemRequestStruct()</function></link>を追加しました。
+(Heikki Linnakangas, Ashutosh Bapat)
+       <ulink url="&commit_baseurl;283e823f9">&sect;</ulink>
+      </para>
+
+      <para>
+<!--
+       Functions <link
+       linkend="xfunc-shared-addin-at-startup"><function>ShmemInitStruct()</function></link>
+       and <link
+       linkend="xfunc-shared-addin-at-startup"><function>ShmemInitHash()</function></link>
+       remain for backward compatibility.
+-->
+《未レビュー》関数<link linkend="xfunc-shared-addin-at-startup"><function>ShmemInitStruct()</function></link>と<link linkend="xfunc-shared-addin-at-startup"><function>ShmemInitHash()</function></link>は、後方互換性のために引き続き利用できます。
+      </para>
+     </listitem>
+
+<!--
+Author: Daniel Gustafsson <dgustafsson@postgresql.org>
+2025-11-26 [b3fe098d3] Add GUC to show EXEC_BACKEND state
+-->
+
+     <listitem>
+      <para>
+<!--
+       Add server variable <link
+       linkend="guc-debug-exec-backend"><varname>debug_exec_backend</varname></link>
+       to report how parameters are passed to new backends (Daniel
+       Gustafsson)
+-->
+《未レビュー》新しいバックエンドへのパラメータの受け渡し方法を報告するサーバ変数<link linkend="guc-debug-exec-backend"><varname>debug_exec_backend</varname></link>を追加しました。
+(Daniel Gustafsson)
+       <ulink url="&commit_baseurl;b3fe098d3">&sect;</ulink>
+      </para>
+     </listitem>
+
+<!--
+Author: Peter Eisentraut <peter@eisentraut.org>
+2025-11-05 [e4d8a2af0] doc: Add section for temporal tables
+-->
+
+     <listitem>
+      <para>
+<!--
+       Add documentation section about <link
+       linkend="ddl-temporal-tables">temporal tables</link> (Paul
+       A. Jungwirth)
+-->
+《未レビュー》<link linkend="ddl-temporal-tables">テンポラルテーブル</link>に関するドキュメントの節を追加しました。
+(Paul A. Jungwirth)
+       <ulink url="&commit_baseurl;e4d8a2af0">&sect;</ulink>
+      </para>
+     </listitem>
+
+<!--
+Author: Michael Paquier <michael@paquier.xyz>
+2026-03-12 [02976b0a1] doc: Document variables for path substitution in SQL tes
+-->
+
+     <listitem>
+      <para>
+<!--
+       Document the environment variables that control the <link
+       linkend="regress-run-path-substitution">regression tests</link>
+       (Michael Paquier)
+-->
+《未レビュー》<link linkend="regress-run-path-substitution">リグレッションテスト</link>を制御する環境変数を文書化しました。
+(Michael Paquier)
+       <ulink url="&commit_baseurl;02976b0a1">&sect;</ulink>
+      </para>
+     </listitem>
+
+<!--
+Author: Peter Eisentraut <peter@eisentraut.org>
+2026-03-03 [b30656ce0] doc: Add restart on failure to example systemd file
+-->
+
+     <listitem>
+      <para>
+<!--
+       Update documented <link linkend="server-start">systemd
+       example</link> to include a restart setting (Andrew Jackson)
+-->
+《未レビュー》文書化されている<link linkend="server-start">systemdの例</link>に再起動設定を追加しました。
+(Andrew Jackson)
+       <ulink url="&commit_baseurl;b30656ce0">&sect;</ulink>
+      </para>
+     </listitem>
+
+    </itemizedlist>
+
+   </sect3>
+
+   <sect3 id="release-19-modules">
+<!--
+    <title>Additional Modules</title>
+-->
+    <title>追加モジュール</title>
+
+    <itemizedlist>
+<!--
+Author: Robert Haas <rhaas@postgresql.org>
+2026-03-12 [5883ff30b] Add pg_plan_advice contrib module.
+Author: Robert Haas <rhaas@postgresql.org>
+2026-03-26 [6455e55b0] pg_plan_advice: Invent DO_NOT_SCAN(relation_identifier).
+-->
+
+     <listitem>
+      <para>
+<!--
+       Add <xref linkend="pgplanadvice"/> module to stabilize and control
+       planner decisions (Robert Haas)
+-->
+《未レビュー》プランナの判断を安定させ、制御するための<xref linkend="pgplanadvice"/>モジュールを追加しました。
+(Robert Haas)
+       <ulink url="&commit_baseurl;5883ff30b">&sect;</ulink>
+       <ulink url="&commit_baseurl;6455e55b0">&sect;</ulink>
+      </para>
+     </listitem>
+
+<!--
+Author: Robert Haas <rhaas@postgresql.org>
+2026-04-06 [e8ec19aa3] Add pg_stash_advice contrib module.
+Author: Robert Haas <rhaas@postgresql.org>
+2026-04-07 [c10edb102] pg_stash_advice: Allow stashed advice to be persisted to
+-->
+
+     <listitem>
+      <para>
+<!--
+       Add extension <xref linkend="pgstashadvice"/> to allow per-query-id
+       advice to be specified (Robert Haas, Lukas Fittl)
+-->
+《未レビュー》クエリIDごとにアドバイスを指定できる拡張機能<xref linkend="pgstashadvice"/>を追加しました。
+(Robert Haas, Lukas Fittl)
+       <ulink url="&commit_baseurl;e8ec19aa3">&sect;</ulink>
+       <ulink url="&commit_baseurl;c10edb102">&sect;</ulink>
+      </para>
+     </listitem>
+
+<!--
+Author: Michael Paquier <michael@paquier.xyz>
+2025-07-02 [bee23ea4d] Show sizes of FETCH queries as constants in pg_stat_stat
+-->
+
+     <listitem>
+      <para>
+<!--
+       Show sizes of <link
+       linkend="sql-fetch"><command>FETCH</command></link> queries as
+       constants in <xref linkend="pgstatstatements"/> (Sami Imseih)
+-->
+《未レビュー》<xref linkend="pgstatstatements"/>で、<link linkend="sql-fetch"><command>FETCH</command></link>クエリのサイズを定数として表示するようになりました。
+(Sami Imseih)
+       <ulink url="&commit_baseurl;bee23ea4d">&sect;</ulink>
+      </para>
+
+      <para>
+<!--
+       Fetches of different sizes will now be grouped together in <xref
+       linkend="pgstatstatements"/> output.
+-->
+《未レビュー》サイズの異なるFETCHも、<xref linkend="pgstatstatements"/>の出力では同じグループにまとめられます。
+      </para>
+     </listitem>
+
+<!--
+Author: Michael Paquier <michael@paquier.xyz>
+2025-07-31 [3357471cf] pg_stat_statements: Add counters for generic and custom
+-->
+
+     <listitem>
+      <para>
+<!--
+       Add <link linkend="sql-prepare">generic and custom plan</link>
+       counts to <xref linkend="pgstatstatements"/> (Sami Imseih)
+-->
+《未レビュー》<xref linkend="pgstatstatements"/>に、<link linkend="sql-prepare">汎用プランとカスタムプラン</link>の実行回数を追加しました。
+(Sami Imseih)
+       <ulink url="&commit_baseurl;3357471cf">&sect;</ulink>
+      </para>
+     </listitem>
+
+<!--
+Author: Michael Paquier <michael@paquier.xyz>
+2025-11-24 [4b203d499] pg_buffercache: Add pg_buffercache_os_pages
+-->
+
+     <listitem>
+      <para>
+<!--
+       Refactor <xref linkend="pgbuffercache"/> reporting of shared memory
+       mapping (Bertrand Drouvot)
+-->
+《未レビュー》共有メモリマッピングに関する<xref linkend="pgbuffercache"/>の報告機能を再構成しました。
+(Bertrand Drouvot)
+       <ulink url="&commit_baseurl;4b203d499">&sect;</ulink>
+      </para>
+
+      <para>
+<!--
+       New function <function>pg_buffercache_os_pages()</function> and
+       system view <structname>pg_buffercache_os_pages</structname>
+       allow reporting of shared memory mapping;  the function
+       optionally includes <acronym>NUMA</acronym> details.  Function
+       <function>pg_buffercache_numa_pages()</function> remains for
+       backward compatibility.
+-->
+《未レビュー》新しい関数<function>pg_buffercache_os_pages()</function>とシステムビュー<structname>pg_buffercache_os_pages</structname>で、共有メモリマッピングを報告できるようになりました。この関数では、オプションで<acronym>NUMA</acronym>の詳細も取得できます。
+関数<function>pg_buffercache_numa_pages()</function>は後方互換性のために引き続き利用できます。
+      </para>
+     </listitem>
+
+<!--
+Author: Michael Paquier <michael@paquier.xyz>
+2025-11-28 [9ccc049df] pg_buffercache: Add pg_buffercache_mark_dirty{,_relation
+-->
+
+     <listitem>
+      <para>
+<!--
+       Add functions to <xref linkend="pgbuffercache"/> to mark buffers
+       as dirty (Nazir Bilal Yavuz)
+-->
+《未レビュー》バッファをダーティとしてマークする関数を<xref linkend="pgbuffercache"/>に追加しました。
+(Nazir Bilal Yavuz)
+       <ulink url="&commit_baseurl;9ccc049df">&sect;</ulink>
+      </para>
+
+      <para>
+<!--
+       The functions are <function>pg_buffercache_mark_dirty()</function>,
+       <function>pg_buffercache_mark_dirty_relation()</function>, and
+       <function>pg_buffercache_mark_dirty_all()</function>.
+-->
+《未レビュー》追加された関数は、<function>pg_buffercache_mark_dirty()</function>、<function>pg_buffercache_mark_dirty_relation()</function>、および<function>pg_buffercache_mark_dirty_all()</function>です。
+      </para>
+     </listitem>
+
+<!--
+Author: Alexander Korotkov <akorotkov@postgresql.org>
+2025-07-18 [62c3b4cd9] Support for deparsing of ArrayCoerceExpr node in contrib
+-->
+
+     <listitem>
+      <para>
+<!--
+       Allow pushdown of array comparisons in <link
+       linkend="sql-prepare">prepared statements</link> to <xref
+       linkend="postgres-fdw"/> foreign servers (Alexander Pyhalov)
+-->
+《未レビュー》<link linkend="sql-prepare">プリペアド文</link>の配列比較を<xref linkend="postgres-fdw"/>の外部サーバにプッシュダウンできるようになりました。
+(Alexander Pyhalov)
+       <ulink url="&commit_baseurl;62c3b4cd9">&sect;</ulink>
+      </para>
+     </listitem>
+
+<!--
+Author: Etsuro Fujita <efujita@postgresql.org>
+2026-04-08 [28972b6fc] Add support for importing statistics from remote servers
+Author: Etsuro Fujita <efujita@postgresql.org>
+2026-08-14 [48965e146] postgres_fdw: Rename option "restore_stats" to
+-->
+
+     <listitem>
+      <para>
+<!--
+       Allow the retrieval of statistics from <link
+       linkend="sql-createforeigndatawrapper">foreign data wrapper
+       servers</link> (Corey Huinker, Etsuro Fujita)
+-->
+《未レビュー》<link linkend="sql-createforeigndatawrapper">外部データラッパーのサーバ</link>から統計情報を取得できるようになりました。
+(Corey Huinker, Etsuro Fujita)
+       <ulink url="&commit_baseurl;28972b6fc">&sect;</ulink>
+       <ulink url="&commit_baseurl;48965e146">&sect;</ulink>
+      </para>
+
+      <para>
+<!--
+       This is enabled for <xref linkend="postgres-fdw"/> by using the
+       option <literal>import_stats</literal>.  The default is for <link
+       linkend="sql-analyze"><command>ANALYZE</command></link> to retrieve
+       rows from the remote server to locally generate statistics.
+-->
+《未レビュー》<xref linkend="postgres-fdw"/>では<literal>import_stats</literal>オプションを指定して、この機能を有効にします。デフォルトでは、<link linkend="sql-analyze"><command>ANALYZE</command></link>がリモートサーバから行を取得し、ローカルで統計情報を生成します。
+      </para>
+     </listitem>
+
+<!--
+Author: Fujii Masao <fujii@postgresql.org>
+2026-01-22 [26cb14aea] file_fdw: Support multi-line HEADER option.
+-->
+
+     <listitem>
+      <para>
+<!--
+       Allow <xref linkend="file-fdw"/> to read files or program output
+       that uses multi-line headers (Shinya Kato)
+-->
+《未レビュー》複数行のヘッダを持つファイルやプログラム出力を<xref linkend="file-fdw"/>で読み込めるようになりました。
+(Shinya Kato)
+       <ulink url="&commit_baseurl;26cb14aea">&sect;</ulink>
+      </para>
+     </listitem>
+
+<!--
+Author: Tomas Vondra <tomas.vondra@postgresql.org>
+2026-04-07 [61c36a34a] auto_explain: Add new GUC auto_explain.log_io
+-->
+
+     <listitem>
+      <para>
+<!--
+       Add server variable <varname>auto_explain.log_io</varname>
+       to add IO reporting to <link
+       linkend="auto-explain"><application>auto_explain</application></link>
+       (Tomas Vondra)
+-->
+《未レビュー》<link linkend="auto-explain"><application>auto_explain</application></link>でI/O情報を報告するためのサーバ変数<varname>auto_explain.log_io</varname>を追加しました。
+(Tomas Vondra)
+       <ulink url="&commit_baseurl;61c36a34a">&sect;</ulink>
+      </para>
+     </listitem>
+
+<!--
+Author: Robert Haas <rhaas@postgresql.org>
+2026-04-06 [e972dff6c] auto_explain: Add new GUC, auto_explain.log_extension_op
+-->
+
+     <listitem>
+      <para>
+<!--
+       Allow <link
+       linkend="auto-explain"><application>auto_explain</application></link>
+       to add extension-specific <link
+       linkend="sql-explain"><command>EXPLAIN</command></link>
+       options via server variable
+       <varname>auto_explain.log_extension_options</varname> (Robert Haas)
+-->
+《未レビュー》サーバ変数<varname>auto_explain.log_extension_options</varname>を使って、<link linkend="auto-explain"><application>auto_explain</application></link>で拡張機能固有の<link linkend="sql-explain"><command>EXPLAIN</command></link>オプションを追加できるようになりました。
+(Robert Haas)
+       <ulink url="&commit_baseurl;e972dff6c">&sect;</ulink>
+      </para>
+     </listitem>
+
+<!--
+Author: Tom Lane <tgl@sss.pgh.pa.us>
+2025-07-03 [e2b64fcef] Add cross-type comparisons to contrib/btree_gin.
+Author: Tom Lane <tgl@sss.pgh.pa.us>
+2025-07-03 [fc896821c] Add more cross-type comparisons to contrib/btree_gin.
+-->
+
+     <listitem>
+      <para>
+<!--
+       Change <xref linkend="btree-gin"/> to support all btree-supported
+       cross-type comparisons (Tom Lane)
+-->
+《未レビュー》すべてのB-tree対応クロス型比較をサポートするよう、<xref linkend="btree-gin"/>を変更しました。
+(Tom Lane)
+       <ulink url="&commit_baseurl;e2b64fcef">&sect;</ulink>
+       <ulink url="&commit_baseurl;fc896821c">&sect;</ulink>
+      </para>
+     </listitem>
+
+<!--
+Author: Michael Paquier <michael@paquier.xyz>
+2026-03-11 [4c910f3bb] bloom: Optimize bitmap scan path with streaming read
+Author: Michael Paquier <michael@paquier.xyz>
+2026-03-12 [d841ca2d1] bloom: Optimize VACUUM and bulk-deletion with streaming
+-->
+
+     <listitem>
+      <para>
+<!--
+       Improve performance of <xref linkend="bloom"/> indexes by using
+       streaming reads (Xuneng Zhou)
+-->
+《未レビュー》ストリーミング読み込みを使用して、<xref linkend="bloom"/>インデックスの性能が改善されました。
+(Xuneng Zhou)
+       <ulink url="&commit_baseurl;4c910f3bb">&sect;</ulink>
+       <ulink url="&commit_baseurl;d841ca2d1">&sect;</ulink>
+      </para>
+     </listitem>
+
+<!--
+Author: Michael Paquier <michael@paquier.xyz>
+2026-03-13 [213f0079b] pgstattuple: Optimize btree and hash index functions wit
+Author: Michael Paquier <michael@paquier.xyz>
+2026-03-14 [ae58189a4] pgstattuple: Optimize pgstattuple_approx() with streamin
+-->
+
+     <listitem>
+      <para>
+<!--
+       Improve performance of <xref linkend="pgstattuple"/> by using
+       streaming reads (Xuneng Zhou)
+-->
+《未レビュー》ストリーミング読み込みを使用して、<xref linkend="pgstattuple"/>の性能が改善されました。
+(Xuneng Zhou)
+       <ulink url="&commit_baseurl;213f0079b">&sect;</ulink>
+       <ulink url="&commit_baseurl;ae58189a4">&sect;</ulink>
+      </para>
+     </listitem>
+
+<!--
+Author: Michael Paquier <michael@paquier.xyz>
+2026-02-05 [3c5ec35de] oid2name: Add relation path to the information provided
+-->
+
+     <listitem>
+      <para>
+<!--
+       Modify <link
+       linkend="oid2name"><application>oid2name</application></link>
+       <option>&#45;-extended</option> to report the relation file path
+       (David Bidoc)
+-->
+《未レビュー》<link linkend="oid2name"><application>oid2name</application></link>の<option>--extended</option>で、リレーションのファイルパスを報告するようにしました。
+(David Bidoc)
+       <ulink url="&commit_baseurl;3c5ec35de">&sect;</ulink>
+      </para>
+     </listitem>
+
+    </itemizedlist>
+
+   </sect3>
+<!-- split-release-19-5-end -->

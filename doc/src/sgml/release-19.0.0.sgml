@@ -1,0 +1,60 @@
+<!-- 警告：このファイルは直接編集しないでください！
+1. release-19.sgmlを編集したら、split-releasenote.shを起動します。
+2. すると各リリースごとにrelease-19.M.K.sgml（Mはマイナーバージョン、Kは0が骨組み、1以降が分割したファイル）が生成されます。
+3. release-19.sgmlとともに、生成されたファイルのうち変更されたものをcommit/pushしてpull requestを作成してください。
+4. レビューは生成されたファイルに対して行います。
+5. 指摘された点があればrelease-19.sgmlに反映し、1に戻ります。
+6. release-19.sgmlの変更がなければ、pull requestをマージして終了です。お疲れ様でした！
+-->
+<sect1 id="release-19">
+<!--
+ <title>Release 19</title>
+-->
+ <title>リリース19</title>
+
+ <formalpara>
+<!--
+  <title>Release date:</title>
+-->
+  <title>リリース日:</title>
+  <para>2026-11-19</para>
+ </formalpara>
+
+&release-19.0.1;
+
+  <sect2 id="release-19-changes">
+<!--
+   <title>Changes</title>
+-->
+   <title>変更点</title>
+
+    <para>
+<!--
+     Below you will find a detailed account of the changes between
+     <productname>PostgreSQL</productname> 19 and the previous major
+     release.
+-->
+<productname>PostgreSQL</productname> 19と前メジャーリリースとの詳細な変更点を記載しました。
+    </para>
+
+   <sect3 id="release-19-server">
+<!--
+    <title>Server</title>
+-->
+    <title>サーバ</title>
+
+&release-19.0.2;
+
+&release-19.0.3;
+
+   </sect3>
+
+&release-19.0.4;
+
+&release-19.0.5;
+
+  </sect2>
+
+&release-19.0.6;
+
+</sect1>

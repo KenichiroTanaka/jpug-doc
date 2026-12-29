@@ -1,0 +1,824 @@
+<!-- 警告：このファイルは直接編集しないでください！
+1. release-19.sgmlを編集したら、split-releasenote.shを起動します。
+2. すると各リリースごとにrelease-19.M.K.sgml（Mはマイナーバージョン、Kは0が骨組み、1以降が分割したファイル）が生成されます。
+3. release-19.sgmlとともに、生成されたファイルのうち変更されたものをcommit/pushしてpull requestを作成してください。
+4. レビューは生成されたファイルに対して行います。
+5. 指摘された点があればrelease-19.sgmlに反映し、1に戻ります。
+6. release-19.sgmlの変更がなければ、pull requestをマージして終了です。お疲れ様でした！
+-->
+<!-- split-release-19-3-start -->
+    <sect4 id="release-19-monitoring">
+<!--
+     <title>Monitoring</title>
+-->
+     <title>監視</title>
+
+     <itemizedlist>
+<!--
+Author: Álvaro Herrera <alvherre@kurilemu.de>
+2026-02-09 [38e0190ce] Allow log_min_messages to be set per process type
+-->
+
+      <listitem>
+       <para>
+<!--
+        Allow <link
+        linkend="guc-log-min-messages"><varname>log_min_messages</varname></link>
+        log levels to be specified by process type (Euler Taveira)
+-->
+《未レビュー》<link linkend="guc-log-min-messages"><varname>log_min_messages</varname></link>ログレベルをプロセスタイプで指定できるようになりました。
+(Euler Taveira)
+        <ulink url="&commit_baseurl;38e0190ce">&sect;</ulink>
+       </para>
+
+       <para>
+<!--
+        The new format is
+        <replaceable>type</replaceable>:<replaceable>level</replaceable>.
+        A value without a colon controls all process types, allowing
+        backward compatibility.
+-->
+《未レビュー》新しい書式は<replaceable>type</replaceable>:<replaceable>level</replaceable>です。コロンのない値は、すべてのプロセスタイプを制御し、下位互換性を許可します。
+       </para>
+      </listitem>
+
+<!--
+Author: Peter Eisentraut <peter@eisentraut.org>
+2025-10-15 [dd3ae3783] Add log_autoanalyze_min_duration
+-->
+
+      <listitem>
+       <para>
+<!--
+        Add server variable <link
+        linkend="guc-log-autoanalyze-min-duration"><varname>log_autoanalyze_min_duration</varname></link>
+        to log long-running analyze operations by <link
+        linkend="autovacuum">autovacuum</link> operations (Shinya Kato)
+-->
+《未レビュー》サーバ<link linkend="autovacuum">オートバキューム</link>によるログの長期ANALYZE事業にオートバキューム変数<link linkend="guc-log-autoanalyze-min-duration"><varname>log_autoanalyze_min_duration</varname></link>を追加し、報告するようになりました。
+(Shinya Kato)
+        <ulink url="&commit_baseurl;dd3ae3783">&sect;</ulink>
+       </para>
+
+       <para>
+<!--
+        Server variable <link
+        linkend="guc-log-autovacuum-min-duration"><varname>log_autovacuum_min_duration</varname></link>
+        now only controls logging of vacuum operations by autovacuum.
+-->
+《未レビュー》サーバ変数<link linkend="guc-log-autovacuum-min-duration"><varname>log_autovacuum_min_duration</varname></link>は現在、オートバキュームによるバキューム運行のロギングのみを管理するようになりました。
+       </para>
+      </listitem>
+
+<!--
+Author: Peter Eisentraut <peter@eisentraut.org>
+2025-09-12 [2aac62be8] Default to log_lock_waits=on
+-->
+
+      <listitem>
+       <para>
+<!--
+        Enable server variable <link
+        linkend="guc-log-lock-waits"><varname>log_lock_waits</varname></link>
+        by default (Laurenz Albe)
+-->
+《未レビュー》デフォルトでサーバ変数<link linkend="guc-log-lock-waits"><varname>log_lock_waits</varname></link>を有効にするようになりました。
+(Laurenz Albe)
+        <ulink url="&commit_baseurl;2aac62be8">&sect;</ulink>
+       </para>
+      </listitem>
+
+<!--
+Author: Tatsuo Ishii <ishii@postgresql.org>
+2025-09-06 [06473f5a3] Allow to log raw parse tree.
+-->
+
+      <listitem>
+       <para>
+<!--
+        Add server variable <link
+        linkend="guc-debug-print-raw-parse"><varname>debug_print_raw_parse</varname></link>
+        to log raw parse trees (Chao Li)
+-->
+《未レビュー》生のサーバの木に変数のログ<link linkend="guc-debug-print-raw-parse"><varname>debug_print_raw_parse</varname></link>を追加し、報告するようになりました。
+解析
+(Chao Li)
+        <ulink url="&commit_baseurl;06473f5a3">&sect;</ulink>
+       </para>
+
+       <para>
+<!--
+        This is also enabled when the server is started with debug level
+        three and higher.
+-->
+《未レビュー》これは、サーバ3以上でデバッグレベルが開始された場合にも有効になります。
+       </para>
+      </listitem>
+
+<!--
+Author: Fujii Masao <fujii@postgresql.org>
+2025-07-22 [112faf137] Log remote NOTICE, WARNING, and similar messages using e
+-->
+
+      <listitem>
+       <para>
+<!--
+        Make messages coming from remote servers appear in the server
+        logs in the same format as local server messages (Vignesh C)
+-->
+《未レビュー》リモートサーバから送信されるメッセージは、サーバメッセージと同じフォーマットのローカルサーバログに表示されるようになりました。
+(Vignesh C)
+        <ulink url="&commit_baseurl;112faf137">&sect;</ulink>
+       </para>
+
+       <para>
+<!--
+        These include replication, <xref linkend="postgres-fdw"/>, and
+        <xref linkend="dblink"/> servers.
+-->
+《未レビュー》これらにはレプリケーション、<xref linkend="postgres-fdw"/>、および<xref linkend="dblink"/>サーバが含まれるようになりました。
+       </para>
+      </listitem>
+
+<!--
+Author: Michael Paquier <michael@paquier.xyz>
+2025-11-03 [ad25744f4] Add wal_fpi_bytes to VACUUM and ANALYZE logs
+-->
+
+      <listitem>
+       <para>
+<!--
+        Add reporting of <acronym>WAL</acronym> <link
+        linkend="guc-full-page-writes">full-page write</link> bytes to
+        <link linkend="sql-vacuum"><command>VACUUM</command></link> and
+        <link linkend="sql-analyze"><command>ANALYZE</command></link>
+        logging (Shinya Kato)
+-->
+《未レビュー》<link linkend="sql-vacuum"><command>VACUUM</command></link>ページと<link linkend="sql-analyze"><command>ANALYZE</command></link>ロギングに<acronym>WAL</acronym><link linkend="guc-full-page-writes">全地域書込み</link>バイトの報告を追加するようになりました。
+(Shinya Kato)
+        <ulink url="&commit_baseurl;ad25744f4">&sect;</ulink>
+       </para>
+      </listitem>
+
+<!--
+Author: Michael Paquier <michael@paquier.xyz>
+2026-02-03 [e05a24c2d] Add two IO wait events for COPY FROM/TO on a pipe/file/p
+-->
+
+      <listitem>
+       <para>
+<!--
+        Add IO wait events for <link linkend="sql-copy"><command>COPY
+        FROM/TO</command></link> on a pipe, file, or program (Nikolay
+        Samokhvalov)
+-->
+《未レビュー》パイプ、ファイル、またはプログラムの<link linkend="sql-copy"><command>COPY FROM/TO</command></link>のIO待機イベントを追加するようになりました。
+(Nikolay Samokhvalov)
+        <ulink url="&commit_baseurl;e05a24c2d">&sect;</ulink>
+       </para>
+      </listitem>
+
+<!--
+Author: Alexander Korotkov <akorotkov@postgresql.org>
+2026-01-05 [7a39f43d8] Extend xlogwait infrastructure with write and flush wait
+Author: Heikki Linnakangas <heikki.linnakangas@iki.fi>
+2025-12-09 [3cb5808bd] Add wait event for the group commit delay before WAL flu
+-->
+
+      <listitem>
+       <para>
+<!--
+        Add wait events for <xref linkend="guc-commit-delay"/>
+        and for <acronym>WAL</acronym> write and flush <link
+        linkend="wal-internals">LSN</link>s (Xuneng Zhou)
+-->
+《未レビュー》<xref linkend="guc-commit-delay"/>、<acronym>WAL</acronym>書き込み、フラッシュ<link linkend="wal-internals">LSN</link>の待機イベントを追加するようになりました。
+(Xuneng Zhou)
+        <ulink url="&commit_baseurl;7a39f43d8">&sect;</ulink>
+        <ulink url="&commit_baseurl;3cb5808bd">&sect;</ulink>
+       </para>
+      </listitem>
+
+<!--
+Author: Amit Kapila <akapila@postgresql.org>
+2025-10-06 [b93172ca5] Expose sequence page LSN via pg_get_sequence_data.
+-->
+
+      <listitem>
+       <para>
+<!--
+        Have <link
+        linkend="func-pg-get-sequence-data"><function>pg_get_sequence_data()</function></link>
+        return the sequence page <link
+        linkend="wal-internals"><acronym>LSN</acronym></link> (Vignesh C)
+-->
+《未レビュー》<link linkend="func-pg-get-sequence-data"><function>pg_get_sequence_data()</function></link>結果にシーケンスページ<link linkend="wal-internals"><acronym>LSN</acronym></link>を持たせるようになりました。
+(Vignesh C)
+        <ulink url="&commit_baseurl;b93172ca5">&sect;</ulink>
+       </para>
+      </listitem>
+
+<!--
+Author: Michael Paquier <michael@paquier.xyz>
+2025-12-30 [97b101776] Add pg_get_multixact_stats()
+-->
+
+      <listitem>
+       <para>
+<!--
+        Add function <link
+        linkend="functions-info-snapshot"><function>pg_get_multixact_stats()</function></link>
+        to report <link
+        linkend="vacuum-for-multixact-wraparound">multixact</link> activity
+        (Naga Appani)
+-->
+《未レビュー》関数<link linkend="vacuum-for-multixact-wraparound">multixact</link>アクティビティーにレポート<link linkend="functions-info-snapshot"><function>pg_get_multixact_stats()</function></link>を追加するようになりました。
+(Naga Appani)
+        <ulink url="&commit_baseurl;97b101776">&sect;</ulink>
+       </para>
+      </listitem>
+
+<!--
+Author: Nathan Bossart <nathan@postgresql.org>
+2026-03-20 [48f11bfa0] Bump transaction/multixact ID warning limits to 100M.
+-->
+
+      <listitem>
+       <para>
+<!--
+        Issue warnings when the <link
+        linkend="vacuum-for-wraparound">wraparound</link> of transaction
+        IDs or multixacts is less than 100 million away (Nathan Bossart)
+-->
+《未レビュー》トランザクションIDまたはマルチプロキシの<link linkend="vacuum-for-wraparound">ラップアラウンド</link>が1億未満の場合に警告を発行するようになりました。
+(Nathan Bossart)
+        <ulink url="&commit_baseurl;48f11bfa0">&sect;</ulink>
+       </para>
+
+       <para>
+<!--
+        The previous warning was 40 million.  Warnings are issued to
+        clients and in the server log.
+-->
+《未レビュー》これまでのワーニングは4000万でした。
+警告は、クライアントおよびサーバログに発行されるようになりました。
+       </para>
+      </listitem>
+
+     </itemizedlist>
+
+    </sect4>
+
+    <sect4 id="release-19-server-config">
+<!--
+     <title>Server Configuration</title>
+-->
+     <title>サーバ設定</title>
+
+     <itemizedlist>
+
+<!--
+Author: Nathan Bossart <nathan@postgresql.org>
+2026-03-27 [d7965d65f] Add rudimentary table prioritization to autovacuum.
+-->
+
+      <listitem>
+       <para>
+<!--
+        Add scoring system to control the order that tables are processed
+        by <link linkend="autovacuum">autovacuum</link> (Nathan Bossart)
+-->
+《未レビュー》テーブルが<link linkend="autovacuum">コントロール</link>によって処理されるオーダーのオートバキュームにスコアリングシステムを追加するようになりました。
+(Nathan Bossart)
+        <ulink url="&commit_baseurl;d7965d65f">&sect;</ulink>
+       </para>
+
+       <para>
+<!--
+        The new server variables are <link
+        linkend="guc-autovacuum-freeze-score-weight"><varname>autovacuum_freeze_score_weight</varname></link>,
+        <link
+        linkend="guc-autovacuum-multixact-freeze-score-weight"><varname>autovacuum_multixact_freeze_score_weight</varname></link>,
+        <link
+        linkend="guc-autovacuum-vacuum-score-weight"><varname>autovacuum_vacuum_score_weight</varname></link>,
+        <link
+        linkend="guc-autovacuum-vacuum-insert-score-weight"><varname>autovacuum_vacuum_insert_score_weight</varname></link>,
+        and <link
+        linkend="guc-autovacuum-analyze-score-weight"><varname>autovacuum_analyze_score_weight</varname></link>.
+-->
+《未レビュー》新しいサーバ変数は、<link linkend="guc-autovacuum-freeze-score-weight"><varname>autovacuum_freeze_score_weight</varname></link>、<link linkend="guc-autovacuum-multixact-freeze-score-weight"><varname>autovacuum_multixact_freeze_score_weight</varname></link>、<link linkend="guc-autovacuum-vacuum-score-weight"><varname>autovacuum_vacuum_score_weight</varname></link>、<link linkend="guc-autovacuum-vacuum-insert-score-weight"><varname>autovacuum_vacuum_insert_score_weight</varname></link>、<link linkend="guc-autovacuum-analyze-score-weight"><varname>autovacuum_analyze_score_weight</varname></link>です。
+       </para>
+      </listitem>
+
+<!--
+Author: Daniel Gustafsson <dgustafsson@postgresql.org>
+2026-03-18 [4f433025f] ssl: Serverside SNI support for libpq
+-->
+
+      <listitem>
+       <para>
+<!--
+        Add server-side support for <link
+        linkend="ssl-sni"><acronym>SNI</acronym></link> (Server Name
+        Indication) (Daniel Gustafsson, Jacob Champion)
+-->
+《未レビュー》<link linkend="ssl-sni"><acronym>SNI</acronym></link>（サーバ名前表示）にサーバ側サポートを追加するようになりました。
+(Daniel Gustafsson, Jacob Champion)
+        <ulink url="&commit_baseurl;4f433025f">&sect;</ulink>
+       </para>
+
+       <para>
+<!--
+        New configuration file <link
+        linkend="guc-hosts-file"><filename>PGDATA/pg_hosts.conf</filename></link>
+        specifies hostname/key pairs.
+-->
+《未レビュー》新しい構成ファイル<link linkend="guc-hosts-file"><filename>PGDATA/pg_hosts.conf</filename></link>では、ホスト名とキーのペアを指定するようになりました。
+       </para>
+      </listitem>
+
+<!--
+Author: Jacob Champion <jchampion@postgresql.org>
+2026-04-07 [b977bd308] oauth: Allow validators to register custom HBA options
+-->
+
+      <listitem>
+       <para>
+<!--
+        Allow OAuth validators to register custom <link
+        linkend="auth-pg-hba-conf"><filename>pg_hba.conf</filename></link>
+        authentication options (Jacob Champion, Zsolt Parragi)
+-->
+《未レビュー》OAuthバリデータにカスタム<link linkend="auth-pg-hba-conf"><filename>pg_hba.conf</filename></link>認証オプションの登録を許可するようになりました。
+(Jacob Champion, Zsolt Parragi)
+        <ulink url="&commit_baseurl;b977bd308">&sect;</ulink>
+       </para>
+      </listitem>
+
+<!--
+Author: Nathan Bossart <nathan@postgresql.org>
+2026-02-23 [d98197602] Allow pg_{read,write}_all_data to access large objects.
+-->
+
+      <listitem>
+       <para>
+<!--
+        Allow roles <link
+        linkend="predefined-role-pg-read-all-data"><literal>pg_read_all_data</literal></link>
+        and <link
+        linkend="predefined-role-pg-read-all-data"><literal>pg_write_all_data</literal></link>
+        to read/write large objects (Nitin Motiani, Nathan Bossart)
+-->
+《未レビュー》ロール<link linkend="predefined-role-pg-read-all-data"><literal>pg_read_all_data</literal></link>および<link linkend="predefined-role-pg-read-all-data"><literal>pg_write_all_data</literal></link>にラージオブジェクトの読み取り/書き込みを許可するようになりました。
+(Nitin Motiani, Nathan Bossart)
+        <ulink url="&commit_baseurl;d98197602">&sect;</ulink>
+       </para>
+
+       <para>
+<!--
+        These roles are designed to allow non-super users to run <link
+        linkend="app-pgdump"><application>pg_dump</application></link>.
+-->
+《未レビュー》これらのロールは、スーパーユーザ以外のユーザが<link linkend="app-pgdump"><application>pg_dump</application></link>を実行できるように設計されるようになりました。
+       </para>
+      </listitem>
+
+<!--
+Author: Michael Paquier <michael@paquier.xyz>
+2026-01-06 [f1e251be8] Allow bgworkers to be terminated for database-related co
+-->
+
+      <listitem>
+       <para>
+<!--
+        Allow background workers to be configured to terminate before
+        database-level operations (Aya Iwata)
+-->
+《未レビュー》データベースレベル間の操作の前にバックグラウンドワーカーを終了させるように設定できるようになりました。
+(Aya Iwata)
+        <ulink url="&commit_baseurl;f1e251be8">&sect;</ulink>
+       </para>
+
+       <para>
+<!--
+        This allows database-level operations to complete more quickly
+        since blocking background workers can now be terminated.
+-->
+《未レビュー》これにより、データベースレベルの操作を完了する前にブロッキングバックグラウンドワーカーを終了させることができるようになりました。
+       </para>
+      </listitem>
+
+<!--
+Author: Tom Lane <tgl@sss.pgh.pa.us>
+2025-11-04 [ff4597acd] Allow "SET list_guc TO NULL" to specify setting the GUC
+-->
+
+      <listitem>
+       <para>
+<!--
+        Allow <link linkend="config-setting">server variables</link>
+        that represent lists to be emptied by setting the value to
+        <literal>NULL</literal> (Tom Lane)
+-->
+《未レビュー》値を<literal>NULL</literal>に設定することにより、リストを表す<link linkend="config-setting">サーバ変数</link>を空にできるようになりました。
+(Tom Lane)
+        <ulink url="&commit_baseurl;ff4597acd">&sect;</ulink>
+       </para>
+      </listitem>
+
+<!--
+Author: John Naylor <john.naylor@postgresql.org>
+2025-09-24 [5334620ee] Update GB18030 encoding from version 2000 to 2022
+-->
+
+      <listitem>
+       <para>
+<!--
+        Update <link linkend="multibyte-charset-supported">GB18030
+        encoding</link> from version 2000 to 2022 (Chao Li, Zheng Tao)
+-->
+《未レビュー》<link linkend="multibyte-charset-supported">GB18030エンコーディング</link>をバージョン2000から2022に更新するようになりました。
+(Chao Li, Zheng Tao)
+        <ulink url="&commit_baseurl;5334620ee">&sect;</ulink>
+       </para>
+
+       <para>
+<!--
+        See the commit message for compatibility details.
+-->
+《未レビュー》互換性の詳細についてはコミットメッセージを見てください。
+       </para>
+      </listitem>
+
+     </itemizedlist>
+
+    </sect4>
+
+    <sect4 id="release-19-replication">
+<!--
+     <title><link linkend="streaming-replication">Streaming Replication and Recovery</link></title>
+-->
+     <title>《未レビュー》<link linkend="streaming-replication">ストリーミングレプリケーションとリカバリ</link></title>
+
+     <itemizedlist>
+<!--
+Author: Alexander Korotkov <akorotkov@postgresql.org>
+2025-11-05 [447aae13b] Implement WAIT FOR command
+Author: Alexander Korotkov <akorotkov@postgresql.org>
+2026-01-05 [49a181b5d] Add the MODE option to the WAIT FOR LSN command
+-->
+
+      <listitem>
+       <para>
+<!--
+        Add <link linkend="sql-wait"><command>WAIT</command></link>
+        command to allow standbys to wait for <link
+        linkend="wal-internals"><acronym>LSN</acronym></link> values to be
+        written, flushed, or replayed (Kartyshov Ivan, Alexander Korotkov,
+        Xuneng Zhou)
+-->
+《未レビュー》<link linkend="sql-wait"><command>WAIT</command></link>コマンドを追加して、<link linkend="wal-internals"><acronym>LSN</acronym></link>値が書き込まれるか、フラッシュされるか、再生されるまでスタンバイが待機できるようになりました。
+(Kartyshov Ivan, Alexander Korotkov, Xuneng Zhou)
+        <ulink url="&commit_baseurl;447aae13b">&sect;</ulink>
+        <ulink url="&commit_baseurl;49a181b5d">&sect;</ulink>
+       </para>
+      </listitem>
+
+<!--
+Author: Amit Kapila <akapila@postgresql.org>
+2025-12-15 [0d2d4a0ec] Add retry logic to pg_sync_replication_slots().
+-->
+
+      <listitem>
+       <para>
+<!--
+        Improve function <link
+        linkend="pg-sync-replication-slots"><function>pg_sync_replication_slots()</function></link>
+        to wait for replication synchronization completion (Ajin Cherian,
+        Zhijie Hou)
+-->
+《未レビュー》関数<link linkend="pg-sync-replication-slots"><function>pg_sync_replication_slots()</function></link>がレプリケーションの同期が完了するまで待機するように改善されました。
+(Ajin Cherian, Zhijie Hou)
+        <ulink url="&commit_baseurl;0d2d4a0ec">&sect;</ulink>
+       </para>
+
+       <para>
+<!--
+        Previously, certain synchronization failures would not be reported.
+-->
+《未レビュー》以前は、特定の同期の失敗がレポートされませんでしたが、これにより適切に報告されるようになりました。
+       </para>
+      </listitem>
+
+<!--
+Author: Fujii Masao <fujii@postgresql.org>
+2026-04-06 [a8f45dee9] Add wal_sender_shutdown_timeout GUC to limit shutdown wa
+-->
+
+      <listitem>
+       <para>
+<!--
+        Add server variable <link
+        linkend="guc-wal-sender-shutdown-timeout"><varname>wal_sender_shutdown_timeout</varname></link>
+        to limit replica synchronization waits during shutdown (Andrey
+        Silitskiy, Hayato Kuroda)
+-->
+《未レビュー》サーバ変数<link linkend="guc-wal-sender-shutdown-timeout"><varname>wal_sender_shutdown_timeout</varname></link>を追加して、シャットダウン中のレプリカ同期化待機を制限するようになりました。
+(Andrey Silitskiy, Hayato Kuroda)
+        <ulink url="&commit_baseurl;a8f45dee9">&sect;</ulink>
+       </para>
+
+       <para>
+<!--
+        By default, senders still wait forever for synchronization.
+-->
+《未レビュー》デフォルトによっては、送信者は依然として永遠に同期を待つようになっています。
+       </para>
+      </listitem>
+
+     </itemizedlist>
+
+    </sect4>
+
+    <sect4 id="release-19-logical">
+<!--
+     <title><link linkend="logical-replication">Logical Replication</link></title>
+-->
+     <title><link linkend="logical-replication">論理レプリケーション</link></title>
+
+     <itemizedlist>
+<!--
+Author: Amit Kapila <akapila@postgresql.org>
+2025-10-23 [f0b3573c3] Introduce "REFRESH SEQUENCES" for subscriptions.
+Author: Amit Kapila <akapila@postgresql.org>
+2025-11-05 [5509055d6] Add sequence synchronization for logical replication.
+Author: Amit Kapila <akapila@postgresql.org>
+2025-11-12 [55cefadde] Doc: Add documentation for sequence synchronization.
+-->
+
+      <listitem>
+       <para>
+<!--
+        Allow sequence values stored in subscribers to match the publisher
+        (Vignesh C)
+-->
+《未レビュー》サブスクライバーに格納されているシーケンス値がパブリッシャーをマッチできるようになりました。
+(Vignesh C)
+        <ulink url="&commit_baseurl;f0b3573c3">&sect;</ulink>
+        <ulink url="&commit_baseurl;5509055d6">&sect;</ulink>
+        <ulink url="&commit_baseurl;55cefadde">&sect;</ulink>
+       </para>
+
+       <para>
+<!--
+        This occurs during <link
+        linkend="sql-altersubscription"><command>ALTER
+        SUBSCRIPTION ... [ADD|SET|REFRESH|DROP]
+        PUBLICATION</command></link>.  Function <link
+        linkend="func-pg-get-sequence-data"><function>pg_get_sequence_data()</function></link>
+        allows inspection of sequence synchronization.
+-->
+《未レビュー》これは、<link linkend="sql-altersubscription"><command>ALTER SUBSCRIPTION ... [ADD|SET|REFRESH|DROP] PUBLICATION</command></link>の間に発生します。
+関数<link linkend="func-pg-get-sequence-data"><function>pg_get_sequence_data()</function></link>を使用すると、シーケンスの同期化を検査できます。
+       </para>
+      </listitem>
+
+<!--
+Author: Amit Kapila <akapila@postgresql.org>
+2025-10-09 [96b378497] Add "ALL SEQUENCES" support to publications.
+-->
+
+      <listitem>
+       <para>
+<!--
+        Allow <link
+        linkend="sql-createpublication"><command>CREATE</command></link>/<link
+        linkend="sql-alterpublication"><command>ALTER
+        PUBLICATION</command></link> to publish all sequences (Vignesh C,
+        Tomas Vondra)
+-->
+《未レビュー》<link linkend="sql-createpublication"><command>CREATE</command></link>/<link linkend="sql-alterpublication"><command>ALTER PUBLICATION</command></link>で、すべてのシーケンスをパブリッシュできるようになりました。
+(Vignesh C, Tomas Vondra)
+        <ulink url="&commit_baseurl;96b378497">&sect;</ulink>
+       </para>
+
+       <para>
+<!--
+        This is enabled with the <literal>ALL SEQUENCES</literal> clause.
+-->
+《未レビュー》<literal>ALL SEQUENCES</literal>句を使用することで有効になります。
+       </para>
+      </listitem>
+
+<!--
+Author: Amit Kapila <akapila@postgresql.org>
+2025-10-23 [f0b3573c3] Introduce "REFRESH SEQUENCES" for subscriptions.
+-->
+
+      <listitem>
+       <para>
+<!--
+        Allow <link linkend="sql-altersubscription"><command>ALTER
+        SUBSCRIPTION</command></link> on publications to synchronize
+        the existence of sequences on subscribers to match the publisher
+        (Vignesh C)
+-->
+《未レビュー》パブリケーションで<link linkend="sql-altersubscription"><command>ALTER SUBSCRIPTION</command></link>を使用して、サブスクライバーのシーケンスの存在をパブリッシャーに合わせて同期できるようになりました。
+(Vignesh C)
+        <ulink url="&commit_baseurl;f0b3573c3">&sect;</ulink>
+       </para>
+
+       <para>
+<!--
+        This is enabled with the <literal>REFRESH SEQUENCES</literal>
+        clause.
+-->
+《未レビュー》<literal>REFRESH SEQUENCES</literal>句を使用することで有効になります。
+       </para>
+      </listitem>
+
+<!--
+Author: Amit Kapila <akapila@postgresql.org>
+2026-03-20 [493f8c643] Add support for EXCEPT TABLE in ALTER PUBLICATION.
+Author: Amit Kapila <akapila@postgresql.org>
+2026-04-01 [6b0550c45] Fix miscellaneous issues in EXCEPT publication clause.
+Author: Amit Kapila <akapila@postgresql.org>
+2026-03-04 [fd366065e] Allow table exclusions in publications via EXCEPT TABLE.
+Author: Amit Kapila <akapila@postgresql.org>
+2026-03-31 [5984ea868] Change syntax of EXCEPT TABLE clause in publication comm
+-->
+
+      <listitem>
+       <para>
+<!--
+        Allow <link
+        linkend="sql-createpublication"><command>CREATE</command></link>/<link
+        linkend="sql-alterpublication"><command>ALTER
+        PUBLICATION</command></link> to exclude some tables (Vignesh C,
+        Shlok Kyal)
+-->
+《未レビュー》<link linkend="sql-createpublication"><command>CREATE</command></link>/<link linkend="sql-alterpublication"><command>ALTER PUBLICATION</command></link>で一部のテーブルを除外できるようになりました。
+(Vignesh C, Shlok Kyal)
+        <ulink url="&commit_baseurl;493f8c643">&sect;</ulink>
+        <ulink url="&commit_baseurl;6b0550c45">&sect;</ulink>
+        <ulink url="&commit_baseurl;fd366065e">&sect;</ulink>
+        <ulink url="&commit_baseurl;5984ea868">&sect;</ulink>
+       </para>
+
+       <para>
+<!--
+        This is controlled with the <literal>EXCEPT</literal> clause,
+        and is useful when specifying <literal>ALL TABLES</literal>.
+-->
+《未レビュー》これは<literal>EXCEPT</literal>句でコントロールされ、<literal>ALL TABLES</literal>を指定する場合に便利になりました。
+       </para>
+      </listitem>
+
+<!--
+Author: Amit Kapila <akapila@postgresql.org>
+2025-07-23 [228c37086] Preserve conflict-relevant data during logical replicati
+Author: Amit Kapila <akapila@postgresql.org>
+2025-09-15 [0d48d393d] Resume conflict-relevant data retention automatically.
+Author: Amit Kapila <akapila@postgresql.org>
+2025-09-02 [a850be2fe] Add max_retention_duration option to subscriptions.
+-->
+
+      <listitem>
+       <para>
+<!--
+        Add <link
+        linkend="sql-createsubscription"><command>CREATE</command></link>/<link
+        linkend="sql-altersubscription"><command>ALTER
+        SUBSCRIPTION</command></link> setting <link
+        linkend="sql-createsubscription-params-with-retain-dead-tuples"><varname>retain_dead_tuples</varname></link>
+        to retain information needed for conflict detection (Zhijie Hou)
+-->
+《未レビュー》コンフリクトの検出に必要な情報を保持するために、<link linkend="sql-createsubscription"><command>CREATE</command></link>/<link linkend="sql-altersubscription"><command>ALTER SUBSCRIPTION</command></link>設定<link linkend="sql-createsubscription-params-with-retain-dead-tuples"><varname>retain_dead_tuples</varname></link>が追加されました。
+(Zhijie Hou)
+        <ulink url="&commit_baseurl;228c37086">&sect;</ulink>
+        <ulink url="&commit_baseurl;0d48d393d">&sect;</ulink>
+        <ulink url="&commit_baseurl;a850be2fe">&sect;</ulink>
+       </para>
+
+       <para>
+<!--
+        Also add setting <link
+        linkend="sql-createsubscription-params-with-max-retention-duration"><varname>max_retention_duration</varname></link>
+        to limit <varname>retain_dead_tuples</varname> retention.
+-->
+《未レビュー》また、設定<link linkend="sql-createsubscription-params-with-max-retention-duration"><varname>max_retention_duration</varname></link>を追加して<varname>retain_dead_tuples</varname>の保持を制限します。
+       </para>
+      </listitem>
+
+<!--
+Author: Jeff Davis <jdavis@postgresql.org>
+2026-03-06 [8185bb534] CREATE SUBSCRIPTION ... SERVER.
+-->
+
+      <listitem>
+       <para>
+<!--
+        Allow <link linkend="sql-createsubscription"><command>CREATE
+        SUBSCRIPTION</command></link> to use <xref linkend="postgres-fdw"/>
+        foreign data wrapper connection parameters (Jeff Davis)
+-->
+《未レビュー》<link linkend="sql-createsubscription"><command>CREATE SUBSCRIPTION</command></link>で<xref linkend="postgres-fdw"/>外部データラッパーコネクションパラメータを使用できるようになりました。
+(Jeff Davis)
+        <ulink url="&commit_baseurl;8185bb534">&sect;</ulink>
+       </para>
+
+       <para>
+<!--
+        The connection parameters are referenced via <link
+        linkend="sql-createsubscription"><command>CREATE SUBSCRIPTION
+        ... SERVER</command></link>.
+-->
+《未レビュー》コネクションパラメータは、<link linkend="sql-createsubscription"><command>CREATE SUBSCRIPTION ... SERVER</command></link>を介して参照されます。
+       </para>
+      </listitem>
+
+<!--
+Author: Masahiko Sawada <msawada@postgresql.org>
+2025-12-23 [67c20979c] Toggle logical decoding dynamically based on logical slo
+-->
+
+      <listitem>
+       <para>
+<!--
+        When server variable <link
+        linkend="guc-wal-level"><varname>wal_level</varname></link>
+        is <literal>replica</literal>, allow automatic enablement of
+        logical replication when needed (Masahiko Sawada)
+-->
+《未レビュー》サーバ変数<link linkend="guc-wal-level"><varname>wal_level</varname></link>が<literal>replica</literal>の場合、必要に応じて論理レプリケーションの自動使用可能化を許可します。
+(Masahiko Sawada)
+        <ulink url="&commit_baseurl;67c20979c">&sect;</ulink>
+       </para>
+
+       <para>
+<!--
+        New server variable <link
+        linkend="guc-effective-wal-level"><varname>effective_wal_level</varname></link>,
+        application <link
+        linkend="app-pgcontroldata"><application>pg_controldata</application></link>,
+        and function <link
+        linkend="functions-pg-control-checkpoint"><function>pg_control_checkpoint()</function></link>
+        report the effective <acronym>WAL</acronym> level.
+-->
+《未レビュー》新サーバ変数<link linkend="guc-effective-wal-level"><varname>effective_wal_level</varname></link>、アプリケーション<link linkend="app-pgcontroldata"><application>pg_controldata</application></link>、関数<link linkend="functions-pg-control-checkpoint"><function>pg_control_checkpoint()</function></link>レポートは有効な<acronym>WAL</acronym>レベルとなります。
+       </para>
+      </listitem>
+
+<!--
+Author: Fujii Masao <fujii@postgresql.org>
+2026-02-20 [8a6af3ad0] Make GUC wal_receiver_timeout user-settable.
+Author: Fujii Masao <fujii@postgresql.org>
+2026-02-20 [fb80f388f] Add per-subscription wal_receiver_timeout setting.
+-->
+
+      <listitem>
+       <para>
+<!--
+        Allow <link
+        linkend="guc-wal-receiver-timeout"><varname>wal_receiver_timeout</varname></link>
+        to be set per-subscription and user (Fujii Masao)
+-->
+《未レビュー》サブスクリプションおよびユーザごとに<link linkend="guc-wal-receiver-timeout"><varname>wal_receiver_timeout</varname></link>を設定できるようになりました。
+(Fujii Masao)
+        <ulink url="&commit_baseurl;8a6af3ad0">&sect;</ulink>
+        <ulink url="&commit_baseurl;fb80f388f">&sect;</ulink>
+       </para>
+
+       <para>
+<!--
+        This allows subscribers to use different <link
+        linkend="guc-wal-receiver-timeout"><varname>wal_receiver_timeout</varname></link>
+        values.
+-->
+《未レビュー》これにより、サブスクライバーは異なる<link linkend="guc-wal-receiver-timeout"><varname>wal_receiver_timeout</varname></link>値を使用できます。
+       </para>
+      </listitem>
+
+<!--
+Author: Amit Kapila <akapila@postgresql.org>
+2025-09-19 [5b148706c] Add optional pid parameter to pg_replication_origin_sess
+-->
+
+      <listitem>
+       <para>
+<!--
+        Add optional pid parameter to <link
+        linkend="pg-replication-origin-session-setup"><function>pg_replication_origin_session_setup()</function></link>
+        to allow parallelization of <acronym>SQL</acronym>-level
+        replication solutions (Doruk Yilmaz, Hayato Kuroda)
+-->
+《未レビュー》オプショナルpidパラメータを<link linkend="pg-replication-origin-session-setup"><function>pg_replication_origin_session_setup()</function></link>に追加して、<acronym>SQL</acronym>-レベルレプリケーションソリューションの並列化が可能になりました。
+(Doruk Yilmaz, Hayato Kuroda)
+        <ulink url="&commit_baseurl;5b148706c">&sect;</ulink>
+       </para>
+      </listitem>
+
+     </itemizedlist>
+
+    </sect4>
+<!-- split-release-19-3-end -->

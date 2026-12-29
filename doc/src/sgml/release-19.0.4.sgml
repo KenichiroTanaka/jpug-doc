@@ -1,0 +1,1245 @@
+<!-- 警告：このファイルは直接編集しないでください！
+1. release-19.sgmlを編集したら、split-releasenote.shを起動します。
+2. すると各リリースごとにrelease-19.M.K.sgml（Mはマイナーバージョン、Kは0が骨組み、1以降が分割したファイル）が生成されます。
+3. release-19.sgmlとともに、生成されたファイルのうち変更されたものをcommit/pushしてpull requestを作成してください。
+4. レビューは生成されたファイルに対して行います。
+5. 指摘された点があればrelease-19.sgmlに反映し、1に戻ります。
+6. release-19.sgmlの変更がなければ、pull requestをマージして終了です。お疲れ様でした！
+-->
+<!-- split-release-19-4-start -->
+   <sect3 id="release-19-query">
+<!--
+    <title>Query Commands</title>
+-->
+    <title>《未レビュー》問い合わせコマンド</title>
+
+    <itemizedlist>
+<!--
+Author: Tom Lane <tgl@sss.pgh.pa.us>
+2026-03-06 [415100aa6] Support grouping-expression references and GROUPING() in
+-->
+
+     <listitem>
+      <para>
+<!--
+       Allow <literal>GROUP BY</literal> to process target list subqueries
+       that have expressions referencing non-subquery columns (Tom Lane)
+-->
+《未レビュー》<literal>GROUP BY</literal>が、非サブクエリ列を参照する式を持つターゲットリストのサブクエリを処理できるようになりました。
+(Tom Lane)
+       <ulink url="&commit_baseurl;415100aa6">&sect;</ulink>
+      </para>
+
+      <para>
+<!--
+       Also fix a bug in how <link
+       linkend="functions-grouping-table"><function>GROUPING()</function></link>
+       handles target list subquery aliases.
+-->
+《未レビュー》また、<link linkend="functions-grouping-table"><function>GROUPING()</function></link>がターゲットリストのサブクエリエイリアスを処理する方法のバグも修正されました。
+      </para>
+     </listitem>
+
+<!--
+Author: Tatsuo Ishii <ishii@postgresql.org>
+2025-10-03 [25a30bbd4] Add IGNORE NULLS/RESPECT NULLS option to Window function
+-->
+
+     <listitem>
+      <para>
+<!--
+       Allow <link linkend="functions-window">window
+       functions</link> to ignore NULLs with the <literal>IGNORE
+       NULLS</literal>/<literal>RESPECT NULLS</literal> clause (Oliver
+       Ford, Tatsuo Ishii)
+-->
+《未レビュー》<literal>IGNORE NULLS</literal>/<literal>RESPECT NULLS</literal>句で、<link linkend="functions-window">ウィンドウ関数</link>がNULLを無視できるようになりました。
+(Oliver Ford, Tatsuo Ishii)
+       <ulink url="&commit_baseurl;25a30bbd4">&sect;</ulink>
+      </para>
+
+      <para>
+<!--
+       Supported window functions are <function>lead()</function>,
+       <function>lag()</function>, <function>first_value()</function>,
+       <function>last_value()</function>, and
+       <function>nth_value()</function>.
+-->
+《未レビュー》サポートされているウィンドウ関数は、<function>lead()</function>、<function>lag()</function>、<function>first_value()</function>、<function>last_value()</function>、および<function>nth_value()</function>です。
+      </para>
+     </listitem>
+
+<!--
+Author: Dean Rasheed <dean.a.rasheed@gmail.com>
+2026-02-12 [88327092f] Add support for INSERT ... ON CONFLICT DO SELECT.
+-->
+
+     <listitem>
+      <para>
+<!--
+       Add support for <link linkend="sql-insert"><command>INSERT ... ON
+       CONFLICT DO SELECT ... RETURNING</command></link> (Andreas Karlsson,
+       Marko Tiikkaja, Viktor Holmberg)
+-->
+《未レビュー》<link linkend="sql-insert"><command>INSERT ... ON CONFLICT DO SELECT ... RETURNING</command></link>にサポートを追加しました。
+(Andreas Karlsson, Marko Tiikkaja, Viktor Holmberg)
+       <ulink url="&commit_baseurl;88327092f">&sect;</ulink>
+      </para>
+
+      <para>
+<!--
+       This allows conflicting rows to be returned, and optionally locked
+       with <literal>FOR UPDATE</literal>/<literal>SHARE</literal>.
+-->
+《未レビュー》競合する行が返されるようになりました。
+オプションで<literal>FOR UPDATE</literal>/<literal>SHARE</literal>でロックすることもできるようになりました。
+      </para>
+     </listitem>
+
+    </itemizedlist>
+
+   </sect3>
+
+   <sect3 id="release-19-utility">
+<!--
+    <title>Utility Commands</title>
+-->
+    <title>ユーティリティコマンド</title>
+
+    <itemizedlist>
+<!--
+Author: Álvaro Herrera <alvherre@kurilemu.de>
+2026-03-10 [ac58465e0] Introduce the REPACK command
+-->
+
+     <listitem>
+      <para>
+<!--
+       Add <link linkend="sql-repack"><command>REPACK</command></link>
+       command which replaces <link
+       linkend="sql-vacuum"><command>VACUUM FULL</command></link> and
+       <link linkend="sql-cluster"><command>CLUSTER</command></link>
+       (Antonin Houska)
+-->
+《未レビュー》<link linkend="sql-vacuum"><command>VACUUM FULL</command></link>および<link linkend="sql-cluster"><command>CLUSTER</command></link>に代わる<link linkend="sql-repack"><command>REPACK</command></link>コマンドを追加しました。
+(Antonin Houska)
+       <ulink url="&commit_baseurl;ac58465e0">&sect;</ulink>
+      </para>
+
+      <para>
+<!--
+       The two former commands did similar things,
+       but with confusing names, so unify them as <link
+       linkend="sql-repack"><command>REPACK</command></link>.  The old
+       commands have been retained for compatibility.
+-->
+《未レビュー》これら2つの従来のコマンドは同様の処理を行いますが、名称が分かりにくかったため、<link linkend="sql-repack"><command>REPACK</command></link>コマンドに統合しました。
+旧コマンドは互換性のため引き続き利用できます。
+      </para>
+     </listitem>
+
+<!--
+Author: Álvaro Herrera <alvherre@kurilemu.de>
+2026-04-06 [28d534e2a] Add CONCURRENTLY option to REPACK
+Author: Álvaro Herrera <alvherre@kurilemu.de>
+2026-04-07 [8fb95a8ab] doc: Add an example of REPACK (CONCURRENTLY)
+Author: Álvaro Herrera <alvherre@kurilemu.de>
+2026-04-07 [e76d8c749] Reserve replication slots specifically for REPACK
+-->
+
+     <listitem>
+      <para>
+<!--
+       Allow <link linkend="sql-repack"><command>REPACK</command></link>
+       to rebuild tables without access-exclusive locking (Antonin Houska,
+       Mihail Nikalayeu, Álvaro Herrera)
+-->
+《未レビュー》<link linkend="sql-repack"><command>REPACK</command></link>で、アクセス排他ロックを取得せずにテーブルを再構築できるようになりました。
+(Antonin Houska, Mihail Nikalayeu, Álvaro Herrera)
+       <ulink url="&commit_baseurl;28d534e2a">&sect;</ulink>
+       <ulink url="&commit_baseurl;8fb95a8ab">&sect;</ulink>
+       <ulink url="&commit_baseurl;e76d8c749">&sect;</ulink>
+      </para>
+
+      <para>
+<!--
+       This is enabled via the
+       <literal>CONCURRENTLY</literal> option.  Server variable <link
+       linkend="guc-max-repack-replication-slots"><varname>max_repack_replication_slots</varname></link>
+       was also added.
+-->
+《未レビュー》これは<literal>CONCURRENTLY</literal>オプションで有効になります。
+サーバ変数<link linkend="guc-max-repack-replication-slots"><varname>max_repack_replication_slots</varname></link>も追加されました。
+      </para>
+     </listitem>
+
+<!--
+Author: Nathan Bossart <nathan@postgresql.org>
+2026-03-19 [dd1398f13] Allow choosing specific grantors via GRANT/REVOKE ... GR
+-->
+
+     <listitem>
+      <para>
+<!--
+       Allow <link
+       linkend="sql-grant"><command>GRANT</command></link>/<link
+       linkend="sql-revoke"><command>REVOKE</command></link> to specify
+       the effective role performing the privileges adjustment (Nathan
+       Bossart, Tom Lane)
+-->
+《未レビュー》<link linkend="sql-grant"><command>GRANT</command></link>/<link linkend="sql-revoke"><command>REVOKE</command></link>で、権限変更を行う実効ロールを指定できるようになりました。
+(Nathan Bossart, Tom Lane)
+       <ulink url="&commit_baseurl;dd1398f13">&sect;</ulink>
+      </para>
+
+      <para>
+<!--
+       The <literal>GRANTED BY</literal> clause controls this.
+-->
+《未レビュー》この指定は次の句で行います。
+<literal>GRANTED BY</literal>
+      </para>
+     </listitem>
+
+<!--
+Author: Tom Lane <tgl@sss.pgh.pa.us>
+2026-04-06 [404db8f9e] Execute foreign key constraints in CREATE SCHEMA at the
+-->
+
+     <listitem>
+      <para>
+<!--
+       Support forward references in <literal>FOREIGN
+       KEY</literal> constraint clauses within <link
+       linkend="sql-createschema"><command>CREATE SCHEMA</command></link>
+       (Jian He, Tom Lane)
+-->
+《未レビュー》<link linkend="sql-createschema"><command>CREATE SCHEMA</command></link>内の<literal>FOREIGN KEY</literal>制約句で、前方参照をサポートしました。
+(Jian He, Tom Lane)
+       <ulink url="&commit_baseurl;404db8f9e">&sect;</ulink>
+      </para>
+     </listitem>
+
+<!--
+Author: Nathan Bossart <nathan@postgresql.org>
+2025-07-11 [a4f126516] Add option list to CHECKPOINT command.
+Author: Nathan Bossart <nathan@postgresql.org>
+2025-07-11 [2f698d7f4] Add MODE option to CHECKPOINT command.
+Author: Nathan Bossart <nathan@postgresql.org>
+2025-07-11 [8d33fbacb] Add FLUSH_UNLOGGED option to CHECKPOINT command.
+-->
+
+     <listitem>
+      <para>
+<!--
+       Allow <link
+       linkend="sql-checkpoint"><command>CHECKPOINT</command></link>
+       to accept a list of options (Christoph Berg)
+-->
+《未レビュー》<link linkend="sql-checkpoint"><command>CHECKPOINT</command></link>で複数のオプションを指定できるようになりました。
+(Christoph Berg)
+       <ulink url="&commit_baseurl;a4f126516">&sect;</ulink>
+       <ulink url="&commit_baseurl;2f698d7f4">&sect;</ulink>
+       <ulink url="&commit_baseurl;8d33fbacb">&sect;</ulink>
+      </para>
+
+      <para>
+<!--
+       Supported options are <literal>MODE</literal> and
+       <literal>FLUSH_UNLOGGED</literal>.
+-->
+《未レビュー》サポートされるオプションは<literal>MODE</literal>と<literal>FLUSH_UNLOGGED</literal>です。
+      </para>
+     </listitem>
+
+<!--
+Author: Jeff Davis <jdavis@postgresql.org>
+2026-03-06 [8185bb534] CREATE SUBSCRIPTION ... SERVER.
+Author: Jeff Davis <jdavis@postgresql.org>
+2026-04-09 [90630ec42] Document new catalog columns, missed in commit 8185bb534
+-->
+
+     <listitem>
+      <para>
+<!--
+       Add <literal>CONNECTION</literal> clause to <link
+       linkend="sql-createforeigndatawrapper"><command>CREATE FOREIGN DATA
+       WRAPPER</command></link> to specify a function to be called for
+       subscription connection parameters (Jeff Davis, Noriyoshi Shinoda)
+-->
+《未レビュー》サブスクリプション接続パラメータ用の関数を指定するため、<link linkend="sql-createforeigndatawrapper"><command>CREATE FOREIGN DATA WRAPPER</command></link>に<literal>CONNECTION</literal>句を追加しました。
+(Jeff Davis, Noriyoshi Shinoda)
+       <ulink url="&commit_baseurl;8185bb534">&sect;</ulink>
+       <ulink url="&commit_baseurl;90630ec42">&sect;</ulink>
+      </para>
+     </listitem>
+
+<!--
+Author: Tom Lane <tgl@sss.pgh.pa.us>
+2026-08-23 [165aa5040] Allow an aggregate's planner support function
+-->
+
+     <listitem>
+      <para>
+<!--
+       Add <literal>SUPPORT</literal> clause to <link
+       linkend="sql-createaggregate"><command>CREATE
+       AGGREGATE</command></link> so extensions can specify support
+       functions to optimize aggregate calls (Tom Lane)
+-->
+《未レビュー》拡張機能が集約関数呼び出しを最適化するサポート関数を指定できるよう、<link linkend="sql-createaggregate"><command>CREATE AGGREGATE</command></link>に<literal>SUPPORT</literal>句を追加しました。
+(Tom Lane)
+       <ulink url="&commit_baseurl;165aa5040">&sect;</ulink>
+      </para>
+     </listitem>
+
+<!--
+Author: Masahiko Sawada <msawada@postgresql.org>
+2025-12-30 [736f754ee] Add dead items memory usage to VACUUM (VERBOSE) and auto
+Author: Masahiko Sawada <msawada@postgresql.org>
+2026-03-19 [adcdbe938] Add parallel vacuum worker usage to VACUUM (VERBOSE) and
+-->
+
+     <listitem>
+      <para>
+<!--
+       Add memory usage and parallelism reporting to <link
+       linkend="sql-vacuum"><command>VACUUM (VERBOSE)</command></link>
+       and <link linkend="autovacuum">autovacuum</link> logs (Tatsuya
+       Kawata, Daniil Davydov)
+-->
+《未レビュー》<link linkend="sql-vacuum"><command>VACUUM (VERBOSE)</command></link>および<link linkend="autovacuum">autovacuum</link>のログに、メモリ使用量と並列処理に関する情報を追加しました。
+(Tatsuya Kawata, Daniil Davydov)
+       <ulink url="&commit_baseurl;736f754ee">&sect;</ulink>
+       <ulink url="&commit_baseurl;adcdbe938">&sect;</ulink>
+      </para>
+     </listitem>
+
+    </itemizedlist>
+
+    <sect4 id="release-19-constraints">
+<!--
+     <title><link linkend="ddl-constraints">Constraints</link></title>
+-->
+     <title><link linkend="ddl-constraints">制約</link></title>
+
+     <itemizedlist>
+<!--
+Author: Andrew Dunstan <andrew@dunslane.net>
+2026-03-11 [342051d73] Add support for altering CHECK constraint enforceability
+-->
+
+      <listitem>
+       <para>
+<!--
+        Allow <link linkend="sql-altertable"><command>ALTER TABLE
+        ALTER CONSTRAINT ... [NOT] ENFORCED</command></link> for
+        <literal>CHECK</literal> constraints (Jian He)
+-->
+《未レビュー》<literal>CHECK</literal>制約に対して<link linkend="sql-altertable"><command>ALTER TABLE ALTER CONSTRAINT ... [NOT] ENFORCED</command></link>を実行できるようになりました。
+(Jian He)
+        <ulink url="&commit_baseurl;342051d73">&sect;</ulink>
+       </para>
+
+       <para>
+<!--
+        Previously enforcement changes were only supported for foreign
+        key constraints.
+-->
+《未レビュー》従来、適用状態を変更できるのは外部キー制約のみでした。
+       </para>
+      </listitem>
+
+<!--
+Author: Peter Eisentraut <peter@eisentraut.org>
+2026-02-24 [f80bedd52] Allow ALTER COLUMN SET EXPRESSION on virtual columns wit
+-->
+
+      <listitem>
+       <para>
+<!--
+        Allow <link linkend="sql-altertable"><command>ALTER TABLE
+        ... COLUMN SET EXPRESSION</command></link> to succeed on virtual
+        columns with <literal>CHECK</literal> constraints (Jian He)
+-->
+《未レビュー》<literal>CHECK</literal>制約のある仮想列に対しても、<link linkend="sql-altertable"><command>ALTER TABLE ... COLUMN SET EXPRESSION</command></link>が成功するようになりました。
+(Jian He)
+        <ulink url="&commit_baseurl;f80bedd52">&sect;</ulink>
+       </para>
+
+       <para>
+<!--
+        This was previously prohibited.
+-->
+《未レビュー》従来は許可されていませんでした。
+       </para>
+      </listitem>
+
+     </itemizedlist>
+    </sect4>
+
+    <sect4 id="release-19-copy">
+     <title><xref linkend="sql-copy"/></title>
+
+     <itemizedlist>
+<!--
+Author: Fujii Masao <fujii@postgresql.org>
+2025-07-03 [bc2f348e8] Support multi-line headers in COPY FROM command.
+-->
+
+      <listitem>
+       <para>
+<!--
+        Allow multiple headers lines to be skipped by <link
+        linkend="sql-copy"><command>COPY FROM</command></link> (Shinya
+        Kato, Fujii Masao)
+-->
+《未レビュー》<link linkend="sql-copy"><command>COPY FROM</command></link>で複数のヘッダ行をスキップできるようになりました。
+(Shinya Kato, Fujii Masao)
+        <ulink url="&commit_baseurl;bc2f348e8">&sect;</ulink>
+       </para>
+
+       <para>
+<!--
+        Previously only a single header line could be skipped.
+-->
+《未レビュー》従来、スキップできるヘッダ行は1行だけでした。
+       </para>
+      </listitem>
+
+<!--
+Author: Peter Eisentraut <peter@eisentraut.org>
+2026-03-03 [2a525cc97] Add COPY (on_error set_null) option
+-->
+
+      <listitem>
+       <para>
+<!--
+        Allow <link linkend="sql-copy"><command>COPY FROM</command></link>
+        to set invalid input values to <literal>NULL</literal> (Jian He,
+        Kirill Reshke)
+-->
+《未レビュー》<link linkend="sql-copy"><command>COPY FROM</command></link>で、無効な入力値を<literal>NULL</literal>に設定できるようになりました。
+(Jian He, Kirill Reshke)
+        <ulink url="&commit_baseurl;2a525cc97">&sect;</ulink>
+       </para>
+
+       <para>
+<!--
+        This is done using the <link
+        linkend="sql-copy"><command>COPY</command></link> option
+        <literal>ON_ERROR SET_NULL</literal>.
+-->
+《未レビュー》これは、<link linkend="sql-copy"><command>COPY</command></link>の<literal>ON_ERROR SET_NULL</literal>オプションで指定します。
+       </para>
+      </listitem>
+
+<!--
+Author: Andrew Dunstan <andrew@dunslane.net>
+2026-03-20 [7dadd38cd] json format for COPY TO
+Author: Andrew Dunstan <andrew@dunslane.net>
+2026-03-20 [4c0390ac5] Add option force_array for COPY JSON FORMAT
+-->
+
+      <listitem>
+       <para>
+<!--
+        Allow <link linkend="sql-copy"><command>COPY TO</command></link>
+        to output <acronym>JSON</acronym> format (Joe Conway, Jian He,
+        Andrew Dunstan)
+-->
+《未レビュー》<link linkend="sql-copy"><command>COPY TO</command></link>で<acronym>JSON</acronym>形式を出力できるようになりました。
+(Joe Conway, Jian He, Andrew Dunstan)
+        <ulink url="&commit_baseurl;7dadd38cd">&sect;</ulink>
+        <ulink url="&commit_baseurl;4c0390ac5">&sect;</ulink>
+       </para>
+
+       <para>
+<!--
+        <acronym>JSON</acronym> output can also be a
+        single <acronym>JSON</acronym> array using the <link
+        linkend="sql-copy"><command>COPY</command></link> option
+        <literal>FORCE_ARRAY</literal>.
+-->
+《未レビュー》<acronym>JSON</acronym>出力は<link linkend="sql-copy"><command>COPY</command></link>の<literal>FORCE_ARRAY</literal>オプションを使うと、出力を単一の<acronym>JSON</acronym>配列にすることもできます。
+       </para>
+      </listitem>
+
+<!--
+Author: Masahiko Sawada <msawada@postgresql.org>
+2025-10-20 [4bea91f21] Support COPY TO for partitioned tables.
+Author: Masahiko Sawada <msawada@postgresql.org>
+2025-11-20 [266543a62] Use "COPY table TO" for partitioned tables in initial ta
+-->
+
+      <listitem>
+       <para>
+<!--
+        Allow <link linkend="sql-copy"><command>COPY TO</command></link>
+        to process partitioned tables (Jian He, Ajin Cherian)
+-->
+《未レビュー》<link linkend="sql-copy"><command>COPY TO</command></link>でパーティションテーブルを処理できるようになりました。
+(Jian He, Ajin Cherian)
+        <ulink url="&commit_baseurl;4bea91f21">&sect;</ulink>
+        <ulink url="&commit_baseurl;266543a62">&sect;</ulink>
+       </para>
+
+       <para>
+<!--
+        Previously <link linkend="sql-copy"><command>COPY (SELECT
+        ...)</command></link> had to be used to output partitioned tables.
+        This also improves logical replication table synchronization.
+-->
+《未レビュー》従来、パーティションテーブルを出力するには<link linkend="sql-copy"><command>COPY (SELECT ...)</command></link>を使用する必要がありました。
+これにより、論理レプリケーションのテーブル同期も改善されます。
+       </para>
+      </listitem>
+
+     </itemizedlist>
+    </sect4>
+
+    <sect4 id="release-19-explain">
+     <title><xref linkend="sql-explain"/></title>
+
+     <itemizedlist>
+<!--
+Author: Tomas Vondra <tomas.vondra@postgresql.org>
+2026-04-07 [681daed93] Add EXPLAIN (IO) infrastructure with BitmapHeapScan supp
+Author: Tomas Vondra <tomas.vondra@postgresql.org>
+2026-04-07 [3b1117d6e] Add EXPLAIN (IO) instrumentation for SeqScan
+Author: Tomas Vondra <tomas.vondra@postgresql.org>
+2026-04-07 [e157fe6f7] Add EXPLAIN (IO) instrumentation for TidRangeScan
+-->
+
+      <listitem>
+       <para>
+<!--
+        Add <link linkend="sql-explain"><command>EXPLAIN
+        ANALYZE</command></link> option <literal>IO</literal> to report
+        asynchronous IO activity (Tomas Vondra)
+-->
+《未レビュー》非同期I/Oアクティビティを報告するため、<link linkend="sql-explain"><command>EXPLAIN ANALYZE</command></link>に<literal>IO</literal>オプションが追加されました。
+(Tomas Vondra)
+        <ulink url="&commit_baseurl;681daed93">&sect;</ulink>
+        <ulink url="&commit_baseurl;3b1117d6e">&sect;</ulink>
+        <ulink url="&commit_baseurl;e157fe6f7">&sect;</ulink>
+       </para>
+      </listitem>
+
+<!--
+Author: Michael Paquier <michael@paquier.xyz>
+2025-10-30 [5ab0b6a24] Expose wal_fpi_bytes in EXPLAIN (WAL)
+-->
+
+      <listitem>
+       <para>
+<!--
+        Add reporting of <acronym>WAL</acronym> <link
+        linkend="guc-full-page-writes">full-page write</link> bytes
+        to <link linkend="sql-explain"><command>EXPLAIN (ANALYZE,
+        WAL)</command></link> output (Shinya Kato)
+-->
+《未レビュー》<link linkend="sql-explain"><command>EXPLAIN (ANALYZE, WAL)</command></link>の出力に、<acronym>WAL</acronym>の<link linkend="guc-full-page-writes">フルページ書き込み</link>のバイト数を表示する機能を追加しました。
+(Shinya Kato)
+        <ulink url="&commit_baseurl;5ab0b6a24">&sect;</ulink>
+       </para>
+      </listitem>
+
+<!--
+Author: David Rowley <drowley@postgresql.org>
+2025-07-29 [4bc62b868] Display Memoize planner estimates in EXPLAIN
+-->
+
+      <listitem>
+       <para>
+<!--
+        Add Memoize cache and lookup estimates to <link
+        linkend="sql-explain"><command>EXPLAIN</command></link> output
+        (Ilia Evdokimov, Lukas Fittl)
+-->
+《未レビュー》<link linkend="sql-explain"><command>EXPLAIN</command></link>の出力にMemoizeのキャッシュと検索の推定値を追加しました。
+(Ilia Evdokimov, Lukas Fittl)
+        <ulink url="&commit_baseurl;4bc62b868">&sect;</ulink>
+       </para>
+
+       <para>
+<!--
+        This can show why Memoize was chosen.
+-->
+《未レビュー》これにより、Memoizeが選択された理由を確認できます。
+       </para>
+      </listitem>
+
+     </itemizedlist>
+
+    </sect4>
+
+   </sect3>
+
+   <sect3 id="release-19-datatypes">
+<!--
+    <title>Data Types</title>
+-->
+    <title>データ型</title>
+
+    <itemizedlist>
+<!--
+Author: Michael Paquier <michael@paquier.xyz>
+2026-01-07 [b139bd3b6] Add data type oid8, 64-bit unsigned identifier
+-->
+
+     <listitem>
+      <para>
+<!--
+       Add the 64-bit unsigned data type <link
+       linkend="datatype-oid"><type>oid8</type></link> (Michael Paquier)
+-->
+《未レビュー》64ビット符号なしデータ型<link linkend="datatype-oid"><type>oid8</type></link>を追加しました。
+(Michael Paquier)
+       <ulink url="&commit_baseurl;b139bd3b6">&sect;</ulink>
+      </para>
+     </listitem>
+
+<!--
+Author: Andrew Dunstan <andrew@dunslane.net>
+2026-04-02 [bd4f879a9] Add additional jsonpath string methods
+-->
+
+     <listitem>
+      <para>
+<!--
+       Add more <link
+       linkend="datatype-jsonpath"><type>jsonpath</type></link> string
+       methods (Florents Tselai, David E. Wheeler)
+-->
+《未レビュー》<link linkend="datatype-jsonpath"><type>jsonpath</type></link>に文字列操作メソッドを追加しました。
+(Florents Tselai, David E. Wheeler)
+       <ulink url="&commit_baseurl;bd4f879a9">&sect;</ulink>
+      </para>
+
+      <para>
+<!--
+       They are <link
+       linkend="functions-sqljson-path-operators"><function>ltrim()</function></link>,
+       <link
+       linkend="functions-sqljson-path-operators"><function>rtrim()</function></link>,
+       <link
+       linkend="functions-sqljson-path-operators"><function>btrim()</function></link>,
+       <link
+       linkend="functions-sqljson-path-operators"><function>lower()</function></link>,
+       <link
+       linkend="functions-sqljson-path-operators"><function>upper()</function></link>,
+       <link
+       linkend="functions-sqljson-path-operators"><function>initcap()</function></link>,
+       <link
+       linkend="functions-sqljson-path-operators"><function>replace()</function></link>,
+       and <link
+       linkend="functions-sqljson-path-operators"><function>split_part()</function></link>.
+       These are immutable like their non-<acronym>JSON</acronym>
+       string variants.
+-->
+《未レビュー》追加されたのは、<link linkend="functions-sqljson-path-operators"><function>ltrim()</function></link>、<link linkend="functions-sqljson-path-operators"><function>rtrim()</function></link>、<link linkend="functions-sqljson-path-operators"><function>btrim()</function></link>、<link linkend="functions-sqljson-path-operators"><function>lower()</function></link>、<link linkend="functions-sqljson-path-operators"><function>upper()</function></link>、<link linkend="functions-sqljson-path-operators"><function>initcap()</function></link>、<link linkend="functions-sqljson-path-operators"><function>replace()</function></link>、<link linkend="functions-sqljson-path-operators"><function>split_part()</function></link>です。これらは<acronym>JSON</acronym>以外の文字列関数と同様に不変です。
+      </para>
+     </listitem>
+
+<!--
+Author: Masahiko Sawada <msawada@postgresql.org>
+2026-03-19 [ba21f5bf8] Allow explicit casting between bytea and uuid.
+-->
+
+     <listitem>
+      <para>
+<!--
+       Allow casts between <link
+       linkend="datatype-binary"><type>bytea</type></link> and <link
+       linkend="datatype-uuid"><type>uuid</type></link> data types
+       (Dagfinn Ilmari Mannsåker, Aleksander Alekseev)
+-->
+《未レビュー》<link linkend="datatype-binary"><type>bytea</type></link>と<link linkend="datatype-uuid"><type>uuid</type></link>の間でキャストできるようになりました。
+(Dagfinn Ilmari Mannsåker, Aleksander Alekseev)
+       <ulink url="&commit_baseurl;ba21f5bf8">&sect;</ulink>
+      </para>
+     </listitem>
+
+<!--
+Author: Nathan Bossart <nathan@postgresql.org>
+2025-06-30 [bd09f024a] Add new OID alias type regdatabase.
+-->
+
+     <listitem>
+      <para>
+<!--
+       Add ability to cast between database names and <link
+       linkend="datatype-oid"><type>oid</type></link>s using <link
+       linkend="datatype-oid"><type>regdatabase</type></link> (Ian
+       Lawrence Barwick)
+-->
+《未レビュー》<link linkend="datatype-oid"><type>regdatabase</type></link>を使って、データベース名と<link linkend="datatype-oid"><type>oid</type></link>の間で相互にキャストできるようになりました。
+(Ian Lawrence Barwick)
+       <ulink url="&commit_baseurl;bd09f024a">&sect;</ulink>
+      </para>
+     </listitem>
+
+<!--
+Author: Andres Freund <andres@anarazel.de>
+2026-04-05 [df6949ccf] Add tid_block() and tid_offset() accessor functions
+-->
+
+     <listitem>
+      <para>
+<!--
+       Add functions <link
+       linkend="functions-tid"><function>tid_block()</function></link>
+       and <link
+       linkend="functions-tid"><function>tid_offset()</function></link>
+       to extract block numbers and offsets from <link
+       linkend="datatype-oid"><type>tid</type></link> values (Ayush Tiwari)
+-->
+《未レビュー》<link linkend="datatype-oid"><type>tid</type></link>値からブロック番号とオフセットを抽出する関数<link linkend="functions-tid"><function>tid_block()</function></link>と<link linkend="functions-tid"><function>tid_offset()</function></link>を追加しました。
+(Ayush Tiwari)
+       <ulink url="&commit_baseurl;df6949ccf">&sect;</ulink>
+      </para>
+     </listitem>
+
+    </itemizedlist>
+
+   </sect3>
+
+   <sect3 id="release-19-functions">
+<!--
+    <title>Functions</title>
+-->
+    <title>関数</title>
+
+    <itemizedlist>
+<!--
+Author: Dean Rasheed <dean.a.rasheed@gmail.com>
+2025-09-09 [faf071b55] Add date and timestamp variants of random(min, max).
+Author: Dean Rasheed <dean.a.rasheed@gmail.com>
+2025-09-11 [9c24111c4] doc: Improve description of new random(min, max) functio
+-->
+
+     <listitem>
+      <para>
+<!--
+       Add <link linkend="datatype-datetime"><type>date</type></link>,
+       <link linkend="datatype-datetime"><type>timestamp</type></link>, and
+       <link linkend="datatype-datetime"><type>timestamptz</type></link>
+       versions of <link
+       linkend="functions-math-random-table"><literal>random(min,
+       max)</literal></link> (Damien Clochard, Dean Rasheed)
+-->
+《未レビュー》<link linkend="functions-math-random-table"><literal>random(min, max)</literal></link>に、<link linkend="datatype-datetime"><type>date</type></link>、<link linkend="datatype-datetime"><type>timestamp</type></link>、および<link linkend="datatype-datetime"><type>timestamptz</type></link>型のバージョンを追加しました。
+(Damien Clochard, Dean Rasheed)
+       <ulink url="&commit_baseurl;faf071b55">&sect;</ulink>
+       <ulink url="&commit_baseurl;9c24111c4">&sect;</ulink>
+      </para>
+     </listitem>
+
+<!--
+Author: Masahiko Sawada <msawada@postgresql.org>
+2026-03-25 [497c1170c] Add base32hex support to encode() and decode() functions
+Author: Masahiko Sawada <msawada@postgresql.org>
+2026-03-27 [e752a2ccc] doc: Clarify collation requirements for base32hex sortab
+Author: Daniel Gustafsson <dgustafsson@postgresql.org>
+2025-09-20 [e1d917182] Add support for base64url encoding and decoding
+-->
+
+     <listitem>
+      <para>
+<!--
+       Allow <link
+       linkend="functions-binarystring-conversions"><function>encode()</function></link>
+       and <link
+       linkend="functions-binarystring-conversions"><function>decode()</function></link>
+       to process data in <literal>base64url</literal> and
+       <literal>base32hex</literal> formats (Andrey Borodin, Aleksander
+       Alekseev, Florents Tselai)
+-->
+《未レビュー》<link linkend="functions-binarystring-conversions"><function>encode()</function></link>と<link linkend="functions-binarystring-conversions"><function>decode()</function></link>で、<literal>base64url</literal>および<literal>base32hex</literal>形式のデータを処理できるようになりました。
+(Andrey Borodin, Aleksander Alekseev, Florents Tselai)
+       <ulink url="&commit_baseurl;497c1170c">&sect;</ulink>
+       <ulink url="&commit_baseurl;e752a2ccc">&sect;</ulink>
+       <ulink url="&commit_baseurl;e1d917182">&sect;</ulink>
+      </para>
+
+      <para>
+<!--
+       This format retains ordering, unlike <literal>base32</literal>.
+-->
+《未レビュー》この形式は<literal>base32</literal>とは異なり、順序を保持します。
+      </para>
+     </listitem>
+
+<!--
+Author: Peter Eisentraut <peter@eisentraut.org>
+2025-11-22 [5eed8ce50] Add range_minus_multi and multirange_minus_multi functio
+-->
+
+     <listitem>
+      <para>
+<!--
+       Add functions to return a set of ranges resulting from range
+       subtraction (Paul A. Jungwirth)
+-->
+《未レビュー》範囲の差分から得られる複数の範囲を返す関数を追加しました。
+(Paul A. Jungwirth)
+       <ulink url="&commit_baseurl;5eed8ce50">&sect;</ulink>
+      </para>
+
+      <para>
+<!--
+       The functions are <link
+       linkend="range-functions-table"><function>range_minus_multi()</function></link>
+       and <link
+       linkend="multirange-functions-table"><function>multirange_minus_multi()</function></link>.
+       This is useful to represent range subtraction results with gaps.
+-->
+《未レビュー》関数は<link linkend="range-functions-table"><function>range_minus_multi()</function></link>と<link linkend="multirange-functions-table"><function>multirange_minus_multi()</function></link>です。
+範囲の差分の結果を、途中に空きのある複数範囲として表す場合に便利です。
+      </para>
+     </listitem>
+
+<!--
+Author: Michael Paquier <michael@paquier.xyz>
+2025-10-22 [2b75c38b7] Add error_on_null(), checking if the input is the null v
+-->
+
+     <listitem>
+      <para>
+<!--
+       Add function <link
+       linkend="functions-comparison-func-table"><function>error_on_null()</function></link>
+       to return the supplied parameter, or error on
+       <literal>NULL</literal> input (Joel Jacobson)
+-->
+《未レビュー》引数をそのまま返し、入力が<literal>NULL</literal>の場合はエラーを発生させる関数<link linkend="functions-comparison-func-table"><function>error_on_null()</function></link>を追加しました。
+(Joel Jacobson)
+       <ulink url="&commit_baseurl;2b75c38b7">&sect;</ulink>
+      </para>
+     </listitem>
+
+<!--
+Author: Andrew Dunstan <andrew@dunslane.net>
+2026-03-17 [3b4c2b9db] Allow IS JSON predicate to work with domain types
+-->
+
+     <listitem>
+      <para>
+<!--
+       Allow <link linkend="functions-sqljson-misc"><literal>IS
+       JSON</literal></link> to work on domains defined over supported
+       base types (Jian He)
+-->
+《未レビュー》サポート対象の基底型に基づくドメインでも<link linkend="functions-sqljson-misc"><literal>IS JSON</literal></link>を使用できるようになりました。
+(Jian He)
+       <ulink url="&commit_baseurl;3b4c2b9db">&sect;</ulink>
+      </para>
+
+      <para>
+<!--
+       The supported base types are <link
+       linkend="datatype-character"><type>TEXT</type></link>,
+       <link linkend="datatype-json"><type>JSON</type></link>, <link
+       linkend="datatype-json"><type>JSONB</type></link>, and <link
+       linkend="datatype-binary"><type>BYTEA</type></link>.
+-->
+《未レビュー》対象となる基底型は<link linkend="datatype-character"><type>TEXT</type></link>、<link linkend="datatype-json"><type>JSON</type></link>、<link linkend="datatype-json"><type>JSONB</type></link>、および<link linkend="datatype-binary"><type>BYTEA</type></link>です。
+      </para>
+     </listitem>
+
+<!--
+Author: Tom Lane <tgl@sss.pgh.pa.us>
+2026-01-05 [7dc95cc3b] Update to latest Snowball sources.
+-->
+
+     <listitem>
+      <para>
+<!--
+       Add <link linkend="textsearch-snowball-dictionary">full text
+       stemmers</link> for Polish and Esperanto (Tom Lane)
+-->
+《未レビュー》ポーランド語とエスペラント語向けの<link linkend="textsearch-snowball-dictionary">全文検索用ステマー</link>を追加しました。
+(Tom Lane)
+       <ulink url="&commit_baseurl;7dc95cc3b">&sect;</ulink>
+      </para>
+
+      <para>
+<!--
+       The Dutch stemmer now uses a different algorithm, which changes the
+       stems of many words; the previous algorithm is available via <link
+       linkend="textsearch-snowball-dictionary"><literal>dutch_porter</literal></link>.
+-->
+《未レビュー》オランダ語のステマーで使用するアルゴリズムが変更され、多くの単語で語幹が変わります。
+以前のアルゴリズムは<link linkend="textsearch-snowball-dictionary"><literal>dutch_porter</literal></link>で引き続き利用できます。
+      </para>
+
+      <para>
+<!--
+       The English, French, German, Lithuanian, Norwegian, Spanish,
+       Swedish, and Turkish stemmers have also been updated and produce
+       different stems for some words.
+-->
+《未レビュー》英語、フランス語、ドイツ語、リトアニア語、ノルウェー語、スペイン語、スウェーデン語、トルコ語の各ステマーも更新され、一部の単語では異なる語幹が生成されます。
+      </para>
+     </listitem>
+
+<!--
+Author: Peter Eisentraut <peter@eisentraut.org>
+2025-08-21 [53eff471c] PL/Python: Add event trigger support
+-->
+
+     <listitem>
+      <para>
+<!--
+       Allow event triggers to be written using <link
+       linkend="plpython"><application>PL/Python</application></link>
+       (Euler Taveira, Dimitri Fontaine)
+-->
+《未レビュー》<link linkend="plpython"><application>PL/Python</application></link>でイベントトリガを記述できるようになりました。
+(Euler Taveira, Dimitri Fontaine)
+       <ulink url="&commit_baseurl;53eff471c">&sect;</ulink>
+      </para>
+     </listitem>
+
+    </itemizedlist>
+
+   </sect3>
+
+   <sect3 id="release-19-libpq">
+    <title><link linkend="libpq">Libpq</link></title>
+
+    <itemizedlist>
+<!--
+Author: Jacob Champion <jchampion@postgresql.org>
+2026-02-06 [d8d7c5dc8] libpq: Prepare for protocol grease during 19beta
+-->
+
+     <listitem>
+      <para>
+<!--
+       Add special libpq protocol parameters for compatibility testing
+       (Jelte Fennema-Nio, Jacob Champion)
+-->
+《未レビュー》互換性テスト用の特別なlibpqプロトコルパラメータを追加しました。
+(Jelte Fennema-Nio, Jacob Champion)
+       <ulink url="&commit_baseurl;d8d7c5dc8">&sect;</ulink>
+      </para>
+
+      <para>
+<!--
+       Otherwise known as <ulink
+       url="https://wiki.postgresql.org/wiki/Grease">protocol
+       grease</ulink>, which was active during the 19
+       beta period. These will no longer be sent as of the
+       <productname>PostgreSQL</productname> 19 official release, but the
+       parameter reservations will remain for potential use in the future.
+-->
+《未レビュー》これは<ulink url="https://wiki.postgresql.org/wiki/Grease">プロトコルグリース</ulink>とも呼ばれ、19ベータ期間中に有効でした。
+これらのパラメータは<productname>PostgreSQL</productname> 19の正式リリース以降は送信されませんが、将来の利用に備えて予約は維持されます。
+      </para>
+     </listitem>
+
+<!--
+Author: Jacob Champion <jchampion@postgresql.org>
+2026-03-30 [993368113] libpq: Add oauth_ca_file option to change CAs without de
+-->
+
+     <listitem>
+      <para>
+<!--
+       Add libpq connection parameter <link
+       linkend="libpq-connect-oauth-ca-file"><varname>oauth_ca_file</varname></link>
+       to specify an alternate certificate authority when communicating
+       with OAuth providers (Jonathan Gonzalez V., Jacob Champion)
+-->
+《未レビュー》OAuthプロバイダとの通信に使用する代替認証局を指定するlibpq接続パラメータ<link linkend="libpq-connect-oauth-ca-file"><varname>oauth_ca_file</varname></link>を追加しました。
+(Jonathan Gonzalez V., Jacob Champion)
+       <ulink url="&commit_baseurl;993368113">&sect;</ulink>
+      </para>
+
+      <para>
+<!--
+       This can also be set via the <link
+       linkend="libpq-envars"><envar>PGOAUTHCAFILE</envar></link>
+       environment variable.  The default is to use
+       <application>curl</application>'s built-in certificates.
+-->
+《未レビュー》このパラメータは、環境変数<link linkend="libpq-envars"><envar>PGOAUTHCAFILE</envar></link>でも設定できます。
+デフォルトでは<application>curl</application>に組み込まれた証明書を使用します。
+      </para>
+     </listitem>
+
+<!--
+Author: Jacob Champion <jchampion@postgresql.org>
+2026-04-07 [6d00fb904] libpq: Split PGOAUTHDEBUG=UNSAFE into multiple options
+-->
+
+     <listitem>
+      <para>
+<!--
+       Allow libpq environment variable <link
+       linkend="libpq-envars"><envar>PGOAUTHDEBUG</envar></link> to
+       specify particular debug options (Zsolt Parragi, Jacob Champion)
+-->
+《未レビュー》libpqの環境変数<link linkend="libpq-envars"><envar>PGOAUTHDEBUG</envar></link>で、個別のデバッグオプションを指定できるようになりました。
+(Zsolt Parragi, Jacob Champion)
+       <ulink url="&commit_baseurl;6d00fb904">&sect;</ulink>
+      </para>
+
+      <para>
+<!--
+       The <literal>UNSAFE</literal> option still generates all debugging
+       output.
+-->
+《未レビュー》<literal>UNSAFE</literal>オプションを指定すると、従来どおりすべてのデバッグ出力が生成されます。
+      </para>
+     </listitem>
+
+<!--
+Author: Jacob Champion <jchampion@postgresql.org>
+2026-03-06 [e982331b5] libpq: Introduce PQAUTHDATA_OAUTH_BEARER_TOKEN_V2
+Author: Jacob Champion <jchampion@postgresql.org>
+2026-03-31 [0af4d402c] libpq: Poison the v2 part of a v1 Bearer request
+-->
+
+     <listitem>
+      <para>
+<!--
+       Improve custom OAuth client flows (Jacob Champion)
+-->
+《未レビュー》カスタムOAuthクライアントの流れが改善されました。
+(Jacob Champion)
+       <ulink url="&commit_baseurl;e982331b5">&sect;</ulink>
+       <ulink url="&commit_baseurl;0af4d402c">&sect;</ulink>
+      </para>
+
+      <para>
+<!--
+       Previously, libpq reported only a generic error
+       message during custom flow failures, and each flow
+       implementation was required to calculate the issuer
+       identifier independently. Add a new authdata hook type <link
+       linkend="libpq-oauth-authdata-oauth-bearer-token-v2"><literal>PQAUTHDATA_OAUTH_BEARER_TOKEN_V2</literal></link>
+       that precomputes the issuer ID and lets hooks provide error details.
+-->
+《未レビュー》従来、カスタムOAuthクライアントの流れが失敗した場合、libpqは一般的なエラーメッセージしか報告せず、各流れの実装で発行者IDを個別に計算する必要がありました。
+発行者IDを事前に計算し、フックからエラーの詳細を提供できるようにする新しいauthdataフック型<link linkend="libpq-oauth-authdata-oauth-bearer-token-v2"><literal>PQAUTHDATA_OAUTH_BEARER_TOKEN_V2</literal></link>を追加しました。
+      </para>
+     </listitem>
+
+<!--
+Author: Jacob Champion <jchampion@postgresql.org>
+2026-03-05 [b8d768583] libpq: Add PQgetThreadLock() to mirror PQregisterThreadL
+-->
+
+     <listitem>
+      <para>
+<!--
+       Add libpq function <link
+       linkend="libpq-threading"><function>PQgetThreadLock()</function></link>
+       to retrieve the current locking callback (Jacob Champion)
+-->
+《未レビュー》現在のロック用コールバックを取得するlibpq関数<link linkend="libpq-threading"><function>PQgetThreadLock()</function></link>を追加しました。
+(Jacob Champion)
+       <ulink url="&commit_baseurl;b8d768583">&sect;</ulink>
+      </para>
+     </listitem>
+
+    </itemizedlist>
+
+   </sect3>
+
+   <sect3 id="release-19-psql">
+    <title><xref linkend="app-psql"/></title>
+
+    <itemizedlist>
+<!--
+Author: Nathan Bossart <nathan@postgresql.org>
+2025-10-28 [b3ce55f41] Add psql PROMPT variable for search_path.
+-->
+
+     <listitem>
+      <para>
+<!--
+       Allow the search path to appear in the <link
+       linkend="app-psql"><application>psql</application></link> prompt via
+       <link linkend="app-psql-prompting-S"><literal>%S</literal></link>
+       (Florents Tselai)
+-->
+《未レビュー》<link linkend="app-psql"><application>psql</application></link>のプロンプトに<link linkend="app-psql-prompting-S"><literal>%S</literal></link>を指定すると、検索パスを表示できるようになりました。
+(Florents Tselai)
+       <ulink url="&commit_baseurl;b3ce55f41">&sect;</ulink>
+      </para>
+
+      <para>
+<!--
+       This works when <link
+       linkend="app-psql"><application>psql</application></link> is
+       connected to <productname>PostgreSQL</productname> 18 or later.
+-->
+《未レビュー》この機能は、<link linkend="app-psql"><application>psql</application></link>が<productname>PostgreSQL</productname> 18以降に接続している場合に利用できます。
+      </para>
+     </listitem>
+
+<!--
+Author: Fujii Masao <fujii@postgresql.org>
+2026-02-03 [dddbbc253] psql: Add %i prompt escape to indicate hot standby statu
+-->
+
+     <listitem>
+      <para>
+<!--
+       Allow the hot standby status to appear in the <link
+       linkend="app-psql"><application>psql</application></link> prompt via
+       <link linkend="app-psql-prompting-i"><literal>%i</literal></link>
+       (Jim Jones)
+-->
+《未レビュー》<link linkend="app-psql"><application>psql</application></link>のプロンプトに<link linkend="app-psql-prompting-i"><literal>%i</literal></link>を指定すると、ホットスタンバイの状態を表示できるようになりました。
+(Jim Jones)
+       <ulink url="&commit_baseurl;dddbbc253">&sect;</ulink>
+      </para>
+     </listitem>
+
+<!--
+Author: Fujii Masao <fujii@postgresql.org>
+2026-02-28 [aecc55866] psql: Show comments in \dRp+, \dRs+, and \dX+ psql meta-
+-->
+
+     <listitem>
+      <para>
+<!--
+       Modify <link
+       linkend="app-psql"><application>psql</application></link> backslash
+       commands to show comments for publications, subscriptions, and
+       extended statistics (Fujii Masao, Jim Jones)
+-->
+《未レビュー》<link linkend="app-psql"><application>psql</application></link>のバックスラッシュコマンドを変更し、パブリケーション、サブスクリプション、拡張統計に付けられたコメントを表示するようにしました。
+(Fujii Masao, Jim Jones)
+       <ulink url="&commit_baseurl;aecc55866">&sect;</ulink>
+      </para>
+
+      <para>
+<!--
+       The modified commands are <link
+       linkend="app-psql-meta-command-drp"><literal>\dRp+</literal></link>,
+       <link
+       linkend="app-psql-meta-command-drs"><literal>\dRs+</literal></link>,
+       and <link
+       linkend="app-psql-meta-command-dx-uc"><literal>\dX+</literal></link>.
+-->
+《未レビュー》変更されたコマンドは、<link linkend="app-psql-meta-command-drp"><literal>\dRp+</literal></link>、<link linkend="app-psql-meta-command-drs"><literal>\dRs+</literal></link>、および<link linkend="app-psql-meta-command-dx-uc"><literal>\dX+</literal></link>です。
+      </para>
+     </listitem>
+
+<!--
+Author: Álvaro Herrera <alvherre@kurilemu.de>
+2025-11-03 [645cb44c5] Add \pset options for boolean value display
+-->
+
+     <listitem>
+      <para>
+<!--
+       Allow control over how booleans are displayed in <link
+       linkend="app-psql"><application>psql</application></link> (David
+       G. Johnston)
+-->
+《未レビュー》<link linkend="app-psql"><application>psql</application></link>での真偽値の表示方法を制御できるようになりました。
+(David G. Johnston)
+       <ulink url="&commit_baseurl;645cb44c5">&sect;</ulink>
+      </para>
+
+      <para>
+<!--
+       The \pset variables are <link
+       linkend="app-psql-meta-command-pset-display-true"><varname>display_true</varname></link>
+       and <link
+       linkend="app-psql-meta-command-pset-display-false"><varname>display_false</varname></link>.
+-->
+《未レビュー》対象となる\pset変数は<link linkend="app-psql-meta-command-pset-display-true"><varname>display_true</varname></link>と<link linkend="app-psql-meta-command-pset-display-false"><varname>display_false</varname></link>です。
+      </para>
+     </listitem>
+
+<!--
+Author: Tom Lane <tgl@sss.pgh.pa.us>
+2025-10-07 [27da1a796] Improve psql's ability to select pager mode accurately.
+-->
+
+     <listitem>
+      <para>
+<!--
+       Allow <link
+       linkend="app-psql"><application>psql</application></link>
+       to more accurately determine if the <link
+       linkend="app-psql-meta-command-pset-pager">pager</link> is needed
+       (Erik Wienhold)
+-->
+《未レビュー》<link linkend="app-psql"><application>psql</application></link>が<link linkend="app-psql-meta-command-pset-pager">ページャ</link>の要否をより正確に判断できるようになりました。
+(Erik Wienhold)
+       <ulink url="&commit_baseurl;27da1a796">&sect;</ulink>
+      </para>
+     </listitem>
+
+<!--
+Author: Masahiko Sawada <msawada@postgresql.org>
+2026-03-25 [5fa7837d9] psql: Fix tab completion for FOREIGN DATA WRAPPER and SU
+Author: Masahiko Sawada <msawada@postgresql.org>
+2025-12-22 [c6a7d3bab] psql: Improve tab completion for COPY option lists.
+Author: Fujii Masao <fujii@postgresql.org>
+2025-11-23 [81966c545] psql: Improve tab-completion for PREPARE.
+Author: Alexander Korotkov <akorotkov@postgresql.org>
+2025-11-12 [a1f7f91be] Add tab completion support for the WAIT FOR command
+Author: Masahiko Sawada <msawada@postgresql.org>
+2025-11-04 [6d2ff1de4] psql: Add tab completion for COPY ... PROGRAM.
+Author: Masahiko Sawada <msawada@postgresql.org>
+2025-11-04 [02fd47dbf] psql: Improve tab completion for COPY ... STDIN/STDOUT.
+Author: Fujii Masao <fujii@postgresql.org>
+2025-10-24 [14ee8e640] psql: Improve tab completion for large objects.
+Author: Fujii Masao <fujii@postgresql.org>
+2025-07-15 [ff0bcb248] psql: Fix tab-completion after GRANT/REVOKE on LARGE OBJ
+Author: Fujii Masao <fujii@postgresql.org>
+2025-07-09 [86c539c5a] psql: Improve psql tab completion for GRANT/REVOKE on la
+Author: Álvaro Herrera <alvherre@kurilemu.de>
+2025-07-03 [a604affad] Add tab-completion for ALTER TABLE not-nulls
+Author: Fujii Masao <fujii@postgresql.org>
+2025-06-30 [a4c10de92] psql: Improve tab completion for COPY command.
+Author: Masahiko Sawada <msawada@postgresql.org>
+2026-01-07 [28c4b8a05] psql: Add tab completion for pstdin and pstdout in \copy
+Author: Fujii Masao <fujii@postgresql.org>
+2026-03-02 [0bf7d4ca9] psql: Add tab completion for DELETE ... USING.
+Author: Álvaro Herrera <alvherre@kurilemu.de>
+2026-03-02 [344b572e3] psql: Tab-complete ALTER ROLE ... IN DATABASE SET/RESET
+-->
+
+     <listitem>
+      <para>
+<!--
+       Add or improve <link
+       linkend="app-psql"><application>psql</application></link> tab
+       completion (Yamaguchi Atsuo, Yugo Nagata, Haruna Miwa, Xuneng Zhou,
+       Dagfinn Ilmari Mannsåker, Fujii Masao, Álvaro Herrera, Jian He,
+       Tatsuya Kawata, Ian Lawrence Barwick, Vasuki M)
+-->
+《未レビュー》<link linkend="app-psql"><application>psql</application></link>のタブ補完が追加または改善されました。
+(Yamaguchi Atsuo, Yugo Nagata, Haruna Miwa, Xuneng Zhou, Dagfinn Ilmari Mannsåker, Fujii Masao, Álvaro Herrera, Jian He, Tatsuya Kawata, Ian Lawrence Barwick, Vasuki M)
+       <ulink url="&commit_baseurl;5fa7837d9">&sect;</ulink>
+       <ulink url="&commit_baseurl;c6a7d3bab">&sect;</ulink>
+       <ulink url="&commit_baseurl;81966c545">&sect;</ulink>
+       <ulink url="&commit_baseurl;a1f7f91be">&sect;</ulink>
+       <ulink url="&commit_baseurl;6d2ff1de4">&sect;</ulink>
+       <ulink url="&commit_baseurl;02fd47dbf">&sect;</ulink>
+       <ulink url="&commit_baseurl;14ee8e640">&sect;</ulink>
+       <ulink url="&commit_baseurl;ff0bcb248">&sect;</ulink>
+       <ulink url="&commit_baseurl;86c539c5a">&sect;</ulink>
+       <ulink url="&commit_baseurl;a604affad">&sect;</ulink>
+       <ulink url="&commit_baseurl;a4c10de92">&sect;</ulink>
+       <ulink url="&commit_baseurl;28c4b8a05">&sect;</ulink>
+       <ulink url="&commit_baseurl;0bf7d4ca9">&sect;</ulink>
+       <ulink url="&commit_baseurl;344b572e3">&sect;</ulink>
+      </para>
+     </listitem>
+
+    </itemizedlist>
+
+   </sect3>
+<!-- split-release-19-4-end -->
