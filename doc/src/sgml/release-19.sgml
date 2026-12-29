@@ -15,6 +15,7 @@
   <para>2026-11-19</para>
  </formalpara>
 
+<!-- split-release-19-1-start -->
   <sect2 id="release-19-highlights">
 <!--
    <title>Overview</title>
@@ -758,6 +759,7 @@ Author: Thomas Munro <tmunro@postgresql.org>
    </itemizedlist>
 
   </sect2>
+<!-- split-release-19-1-end -->
 
   <sect2 id="release-19-changes">
 <!--
@@ -780,6 +782,7 @@ Author: Thomas Munro <tmunro@postgresql.org>
 -->
     <title>サーバ</title>
 
+<!-- split-release-19-2-start -->
     <sect4 id="release-19-optimizer">
 <!--
      <title>Optimizer</title>
@@ -2034,7 +2037,9 @@ Author: Michael Paquier <michael@paquier.xyz>
 
      </itemizedlist>
     </sect4>
+<!-- split-release-19-2-end -->
 
+<!-- split-release-19-3-start -->
     <sect4 id="release-19-monitoring">
 <!--
      <title>Monitoring</title>
@@ -2849,9 +2854,11 @@ Author: Amit Kapila <akapila@postgresql.org>
      </itemizedlist>
 
     </sect4>
+<!-- split-release-19-3-end -->
 
    </sect3>
 
+<!-- split-release-19-4-start -->
    <sect3 id="release-19-query">
 <!--
     <title>Query Commands</title>
@@ -4087,7 +4094,9 @@ Author: Álvaro Herrera <alvherre@kurilemu.de>
     </itemizedlist>
 
    </sect3>
+<!-- split-release-19-4-end -->
 
+<!-- split-release-19-5-start -->
    <sect3 id="release-19-server-apps">
 <!--
     <title>Server Applications</title>
@@ -5235,9 +5244,11 @@ Author: Michael Paquier <michael@paquier.xyz>
     </itemizedlist>
 
    </sect3>
+<!-- split-release-19-5-end -->
 
   </sect2>
 
+<!-- split-release-19-6-start -->
   <sect2 id="release-19-acknowledgements">
 <!--
    <title>Acknowledgments</title>
@@ -5911,5 +5922,6 @@ Author: Michael Paquier <michael@paquier.xyz>
     <member>Zsolt Parragi</member>
    </simplelist>
   </sect2>
+<!-- split-release-19-6-end -->
 
 </sect1>
